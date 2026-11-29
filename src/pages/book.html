@@ -1,0 +1,145 @@
+<!--META {
+ "path": "/book/",
+ "crumb": "Pricing & Booking",
+ "priority": "0.9",
+ "cta": false,
+ "title": "Book the 1953 Bentley Prop Car | Pricing, Deposits & Availability | 300NL",
+ "description": "How to book 300NL's 1953 Bentley R-Type as a photo prop or event display car in Cleveland, Akron & Northeast Ohio: live price estimate, {{DEPOSIT_PCT}}% deposit, policies and a booking request form."
+} -->
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Pricing &amp; booking</p>
+    <h1>Reserve the Bentley in four simple steps</h1>
+    <p class="lead">Choose your date and service, see your price instantly, and send a request. We confirm within 24 hours, and you only pay once your date is locked in.</p>
+  </div>
+</section>
+
+<div class="container page">
+  <section aria-labelledby="steps-h" style="margin-bottom:48px">
+    <h2 id="steps-h">How booking works</h2>
+    <ol class="steps">
+      <li><strong>1 · Send a request (free, no card)</strong>Fill in the form below with your date, times and location. The price estimate updates as you go.</li>
+      <li><strong>2 · We confirm within 24 hours</strong>{{HOST_NAME}} checks availability and confirms access, parking surface and timing with you or your planner/photographer.</li>
+      <li><strong>3 · Sign the agreement &amp; pay a {{DEPOSIT_PCT}}% deposit</strong>You'll get a short e-sign rental agreement and a secure payment link (card or bank transfer). Your date is held for you and no one else.</li>
+      <li><strong>4 · Pay the balance {{BALANCE_DAYS}} days before</strong>We send a reminder with the balance link and confirm final details the week of your event. On the day, the car is delivered and staged 15 minutes before your start time.</li>
+    </ol>
+  </section>
+
+  <div class="two-col">
+    <div>
+      <section id="request" aria-labelledby="req-h" class="form-card">
+        <h2 id="req-h" style="margin-bottom:4px">Booking request</h2>
+        <p class="muted small">Fields marked * are required. Sending a request doesn't commit you to anything.</p>
+        <form id="booking-form" data-quote action="{{FORM_ENDPOINT}}" method="POST">
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="New 300NL Bentley booking request">
+          <input type="hidden" name="estimated_total" value="">
+
+          <fieldset>
+            <legend>Your event</legend>
+            <label class="field"><span>Service *</span><select name="package" required data-default="wedding"></select></label>
+            <div class="field-row">
+              <label class="field"><span>Event date *</span><input type="date" name="event_date" required></label>
+              <label class="field"><span>Hours on site *</span><select name="hours" required></select></label>
+            </div>
+            <p class="date-status" data-date-status aria-live="polite"></p>
+            <div class="field-row">
+              <label class="field"><span>Car ready by *</span><input type="time" name="start_time" value="14:00" step="900" required></label>
+              <label class="field"><span>Where will the car sit? *</span>
+                <select name="setting" required><option value="">Choose one</option><option>Outdoors on pavement / parking lot</option><option>Outdoors on grass</option><option>Indoors (drive-in access)</option><option>Studio</option><option>Not sure yet</option></select></label>
+            </div>
+            <label class="field"><span>Location address *</span><input type="text" name="location_address" autocomplete="street-address" placeholder="Venue, home, park or set address" required></label>
+            <label class="field"><span>Venue / photographer / planner (optional)</span><input type="text" name="contacts" placeholder="e.g. Stan Hywet, photographer Jane Doe"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your details</legend>
+            <div class="field-row">
+              <label class="field"><span>Full name *</span><input type="text" name="name" autocomplete="name" required></label>
+              <label class="field"><span>Phone *</span><input type="tel" name="phone" autocomplete="tel" required></label>
+            </div>
+            <label class="field"><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
+            <label class="field"><span>How did you hear about us?</span>
+              <select name="referral"><option value="">Choose one</option><option>Google search</option><option>ChatGPT / AI assistant</option><option>Instagram / Facebook</option><option>Wedding planner or venue</option><option>Photographer</option><option>Friend or family</option><option>Other</option></select></label>
+            <label class="field"><span>Anything else? (shot ideas, timeline, signage, commercial use)</span><textarea name="notes" placeholder="Tell us about your event or shoot…"></textarea></label>
+            <label class="check"><input type="checkbox" name="commercial_use" value="yes"> This is a commercial, advertising or film/TV production.</label>
+            <label class="check"><input type="checkbox" name="policies_ok" value="yes" required> I understand the Bentley is a parked photo prop/display car (no rides), and I've read the booking policies below. *</label>
+          </fieldset>
+
+          <div class="quote" data-quote-out aria-live="polite" style="background:var(--cream);border-radius:12px;padding:14px 16px;border:none"></div>
+          <button class="btn btn-block btn-lg" type="submit" style="margin-top:16px">Send booking request</button>
+          <p class="book-note">No payment now. We reply within 24 hours, usually much sooner.</p>
+          <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="pricing" aria-labelledby="price-h" style="margin-top:48px">
+        <h2 id="price-h">Pricing</h2>
+        <p>All prices include delivery of the 1953 Bentley anywhere within {{RADIUS_MI}} miles of {{CITY}}, Ohio, set-up and staging, and our attendant on site. Your time starts when the car is in place at your location. One rate card covers every service.</p>
+        {{RATE_CARD}}
+        <h3>Example totals</h3>
+        {{PRICE_TABLE}}
+        <ul style="margin-top:14px">
+          <li><strong>Beyond {{RADIUS_MI}} miles:</strong> we'll quote a delivery fee. Just ask.</li>
+          <li><strong>Commercial &amp; film:</strong> usage rights, multi-day holds and location moves are quoted per project.</li>
+          <li><strong>Decorations:</strong> white wedding ribbons included. Event signage or florals by arrangement.</li>
+        </ul>
+      </section>
+
+      <section id="policies" aria-labelledby="pol-h" style="margin-top:48px">
+        <h2 id="pol-h">Booking policies</h2>
+        <h3>What you're renting</h3>
+        <p>The Bentley is rented as a <strong>parked photo prop and display car only</strong>. It is not available for rides, transportation or chauffeur service, and it's never driven by anyone other than {{COMPANY}}.</p>
+        <h3>Deposit &amp; payment</h3>
+        <p>A {{DEPOSIT_PCT}}% deposit and a signed agreement reserve your date. The remaining balance is due {{BALANCE_DAYS}} days before the event. Bookings made within {{BALANCE_DAYS}} days are paid in full at booking. We accept major credit/debit cards and bank transfer.</p>
+        <h3>Cancellation &amp; changes</h3>
+        <ul>
+          <li><strong>90+ days before:</strong> full refund of your deposit.</li>
+          <li><strong>Under 90 days:</strong> your deposit becomes a credit toward a new date within 12 months.</li>
+          <li><strong>Under {{BALANCE_DAYS}} days:</strong> payments are non-refundable, but we'll always try to rebook you.</li>
+          <li>Changing times or the location (within our area) is free when the schedule allows.</li>
+        </ul>
+        <h3>Weather</h3>
+        <p>We'll work with light rain if there's a covered spot or a quick shoot window. If there's snow, ice, road salt or a severe-weather warning, we'll move your booking to a new date or refund payments in full. Your choice.</p>
+        <h3>Location requirements</h3>
+        <ul>
+          <li>A firm, reasonably level surface and room for a car about 17 ft long. Grass is fine when dry.</li>
+          <li>Indoor venues and studios need a drive-in door at least 8 ft wide and venue permission.</li>
+          <li>You're responsible for any venue or park permits your location requires.</li>
+        </ul>
+        <h3>Car rules</h3>
+        <ul>
+          <li>No food, drinks, smoking or vaping in or near the car. No confetti, glitter, sparklers or tape on the paint.</li>
+          <li>Sitting inside and gentle posing are welcome. Please no standing or sitting on the bonnet, wings or roof.</li>
+          <li>Our attendant may pause photos to protect the car, guests or the paint.</li>
+          <li>Damage beyond normal wear may be charged at the cost of repair or cleaning.</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="aside-card" aria-label="Contact">
+      <h3>Prefer to talk?</h3>
+      <p>Call or text <a href="tel:{{PHONE_E164}}"><strong>{{PHONE}}</strong></a><br>Email <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+      <p class="small muted">Last-minute bookings (under {{MIN_LEAD_DAYS}} days) by phone only.</p>
+      <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+      <h3>Photographers &amp; planners</h3>
+      <p class="small">Booking for a client or a styled shoot? Mention it in the notes and we'll coordinate directly with you.</p>
+      <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+      <h3>At a glance</h3>
+      <ul class="trust" style="margin-top:6px">
+        <li>{{HOURLY}}/hour · {{MINIMUM}} minimum · {{FULL_DAY}} full day</li>
+        <li>Parked photo prop &amp; display only</li>
+        <li>{{DEPOSIT_PCT}}% deposit holds your date</li>
+        <li>One event per day</li>
+      </ul>
+    </aside>
+  </div>
+
+  <section aria-labelledby="bfaq-h" style="margin-top:56px" class="prose">
+    <h2 id="bfaq-h">Booking questions</h2>
+    <details class="faq"><summary>Is my date reserved when I send the form?</summary><div class="answer"><p>Not yet. Your date is reserved once we confirm availability, you sign the rental agreement, and the {{DEPOSIT_PCT}}% deposit is paid. We'll hold a requested date for 48 hours while you complete those steps.</p></div></details>
+    <details class="faq"><summary>When does my rental time start?</summary><div class="answer"><p>When the car is delivered and in place at your location. Delivery within {{RADIUS_MI}} miles of {{CITY}} is free and doesn't count toward your hours.</p></div></details>
+    <details class="faq"><summary>Can the car be moved to a second location during the booking?</summary><div class="answer"><p>Often, yes, for example from the ceremony to a nearby portrait spot. Tell us when you book and we'll quote any extra time.</p></div></details>
+    <details class="faq"><summary>What payment methods do you accept?</summary><div class="answer"><p>Major credit and debit cards and bank transfer (ACH), through a secure payment link we send after we confirm your date.</p></div></details>
+  </section>
+</div>

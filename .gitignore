@@ -1,0 +1,9 @@
+# Built by GitHub Actions from build.rb — no need to commit it
+public/
+
+# Full-size original photos (the web-sized copies in src/static/images/photos are what the site uses)
+photo-originals/
+
+# Local editor / Claude settings
+.claude/
+.DS_Store

@@ -1,0 +1,41 @@
+<!--META {
+ "path": "/service-area/",
+ "crumb": "Service Area",
+ "priority": "0.7",
+ "title": "Service Area: {{TOWN_COUNT}} Towns Within {{RADIUS_MI}} Miles of Solon, OH | 300NL Bentley",
+ "description": "300NL delivers its 1953 Bentley photo and display car to Cleveland, Akron and {{TOWN_COUNT}} Northeast Ohio towns within {{RADIUS_MI}} miles of Solon — Chagrin Falls, Hudson, Beachwood, Aurora, Twinsburg, Stow & more. Delivery included."
+} -->
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Service area</p>
+    <h1>Everywhere within {{RADIUS_MI}} miles of {{CITY}}, Ohio</h1>
+    <p class="lead">Delivery is included for any venue, home, park or set inside our {{RADIUS_MI}}-mile radius — covering Cleveland, Akron, the Chagrin Valley, the Heights, Summit County and parts of Lake and Portage counties.</p>
+  </div>
+</section>
+
+<div class="container page">
+  <div class="two-col">
+    <div>
+      <h2>Towns we serve</h2>
+      <p class="muted">Approximate straight-line distance from {{CITY}}. Sorted nearest first.</p>
+      {{TOWN_LIST}}
+      <div class="callout" style="margin-top:24px"><strong>Just outside the circle?</strong> Venues in Westlake, Medina, Green, Painesville, Ravenna and similar are often possible for a modest delivery fee. Ask when you <a href="/book/#request">send your request</a>.</div>
+
+      <h2 style="margin-top:40px">Counties covered</h2>
+      <ul>
+        <li><strong>Cuyahoga County:</strong> Cleveland, {{CITY}}, Beachwood, Shaker Heights, Cleveland Heights, Pepper Pike, Chagrin Falls, Moreland Hills, Orange, Gates Mills, Lyndhurst, Mayfield Heights, Bedford, Independence, Brecksville, Broadview Heights, Lakewood, Parma, Garfield Heights</li>
+        <li><strong>Summit County:</strong> Akron, Hudson, Twinsburg, Macedonia, Northfield, Stow, Cuyahoga Falls, Tallmadge, Fairlawn, Bath, Peninsula, Richfield</li>
+        <li><strong>Geauga County:</strong> Bainbridge, Chesterland, Hunting Valley area</li>
+        <li><strong>Portage County:</strong> Aurora, Streetsboro, Kent</li>
+        <li><strong>Lake County:</strong> Mentor, Willoughby, Kirtland</li>
+      </ul>
+
+      <h2>City guides</h2>
+      <div class="cards">
+        <a class="card card-link" href="/cleveland-classic-car-rental/"><h3>Cleveland</h3><p class="muted">~15 mi · Downtown, University Circle, Ohio City, the Heights</p></a>
+        <a class="card card-link" href="/akron-classic-car-rental/"><h3>Akron</h3><p class="muted">~22 mi · Downtown, Cuyahoga Falls, Stow, Cuyahoga Valley</p></a>
+      </div>
+    </div>
+    <div>{{AREA_MAP}}</div>
+  </div>
+</div>
