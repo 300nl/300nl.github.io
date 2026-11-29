@@ -461,6 +461,13 @@ def client_config
   )
 end
 
+require "digest"
+# Short fingerprint of a static file. Changes whenever the file changes, so phones and
+# browsers fetch the new version right away instead of using a cached copy.
+def asset_version(rel)
+  Digest::SHA256.file(File.join(SRC, "static", rel)).hexdigest[0, 10]
+end
+
 def page_html(meta, body)
   url = C["SITE_URL"] + (meta["path"] == "/404" ? "/404.html" : meta["path"])
   robots = meta["path"] == "/404" ? "noindex" : "index, follow, max-image-preview:large"
@@ -500,7 +507,7 @@ def page_html(meta, body)
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=#{asset_version("css/style.css")}">
     <script type="application/ld+json">
     #{jsonld(meta, body, url)}
     </script>
@@ -515,7 +522,7 @@ def page_html(meta, body)
     #{footer_html}
     #{mobile_bar}
     <script>window.MTB = #{client_config};</script>
-    <script src="/js/main.js" defer></script>
+    <script src="/js/main.js?v=#{asset_version("js/main.js")}" defer></script>
     </body>
     </html>
   HTML
