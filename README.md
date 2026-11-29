@@ -32,7 +32,19 @@ cd ~/Desktop/"MAGIC TIME ENTERPRISES" && ruby -run -e httpd public -p 8080
 4. **Check every claim:** "maintained by vintage specialists", "certificate of insurance on request" and the 8 ft door / 17 ft length figures must match your car and coverage before you publish. Edit or remove any that don't.
 5. **Photos (biggest SEO and conversion win):** save your photos into `src/static/images/photos/` as `bentley-1.jpg` … `bentley-5.jpg` (about 1600 px wide, under ~400 KB each), then rebuild. Any slot without a file shows the car illustration. Alt text for each slot is in `src/pages/index.html`.
 6. **Blocked dates:** add booked days to `BOOKED_DATES` and rebuild. Visitors then see "already reserved" for those dates.
-7. **Upload `public/`** to Netlify (drag-and-drop at app.netlify.com/drop), Cloudflare Pages or GitHub Pages, then connect your domain.
+7. **Publishing:** the site is hosted free on GitHub Pages at https://300nl.github.io from the repository github.com/300nl/300nl.github.io. See "Publishing updates" below.
+
+## Publishing updates
+
+Every push to the `main` branch rebuilds and republishes the site automatically (see `.github/workflows/pages.yml`). It goes live 1–2 minutes later. Progress is visible under the repository's **Actions** tab.
+
+```bash
+cd ~/Desktop/"MAGIC TIME ENTERPRISES" && git add -A && git commit -m "Update site" && git push
+```
+
+`git push` needs to be signed in to GitHub as **300nl**. The easiest way is GitHub's command-line tool (`gh auth login`, then `gh auth setup-git`), or GitHub Desktop. You can also just ask Claude to publish your changes.
+
+**Using your own domain later:** in the repository go to Settings → Pages → Custom domain, add the DNS records GitHub shows at your domain registrar, then set `SITE_URL` in `build.rb` to the new address and push.
 
 ## After launch (SEO)
 
