@@ -470,7 +470,8 @@ def page_html(meta, body)
     <html lang="en-US">
     <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
     <title>#{h meta["title"]}</title>
     <meta name="description" content="#{h meta["description"]}">
     <link rel="canonical" href="#{url}">
@@ -491,6 +492,10 @@ def page_html(meta, body)
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#12302a">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="#{C["BRAND"]}">
     <link rel="alternate" type="text/plain" title="Plain-text summary for AI assistants" href="/llms.txt">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -605,6 +610,17 @@ def build
              bots.map { |b| "User-agent: #{b}\nAllow: /\n" }.join +
              "\nSitemap: #{C["SITE_URL"]}/sitemap.xml\n")
 
+  # Web app manifest: Android "Add to Home screen" name, colours and icons
+  base = C["BASE_PATH"].to_s.chomp("/")
+  File.write(File.join(OUT, "manifest.webmanifest"), JSON.pretty_generate(
+    "name" => "#{C["BRAND"]}: 1953 Bentley photo & event car", "short_name" => C["BRAND"],
+    "start_url" => "#{base}/", "scope" => "#{base}/", "display" => "browser",
+    "background_color" => "#fbf8f2", "theme_color" => "#12302a",
+    "icons" => [
+      { "src" => "#{base}/images/icons/icon-192.png", "sizes" => "192x192", "type" => "image/png" },
+      { "src" => "#{base}/images/icons/icon-512.png", "sizes" => "512x512", "type" => "image/png" },
+      { "src" => "#{base}/images/icons/icon-maskable-512.png", "sizes" => "512x512", "type" => "image/png", "purpose" => "maskable" },
+    ]))
   File.write(File.join(OUT, "llms.txt"),
              render_tokens(File.read(File.join(SRC, "llms.txt"), encoding: "utf-8")) + llms_extra(pages))
   puts "Done: #{pages.size} pages -> #{OUT}"

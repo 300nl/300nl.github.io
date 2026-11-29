@@ -21,7 +21,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+[id] { scroll-margin-top: 84px; }
+a, button, select, input, label { -webkit-tap-highlight-color: rgba(168,131,74,.18); }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -67,7 +69,9 @@ ul { padding-left: 1.2em; }
   .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; background: var(--green); flex-direction: column; align-items: stretch; padding: 8px 16px 16px; border-bottom: 1px solid rgba(201,167,107,.35); }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 8px; }
-  .nav-links .btn { margin: 8px 0 0; text-align: center; }
+  .nav-links .btn { display: block; margin: 10px 0 0; text-align: center; padding: 14px 20px; }
+  .nav-links { max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .nav-links a { border-bottom: 1px solid rgba(255,255,255,.07); }
 }
 
 /* ---------- Buttons ---------- */
@@ -187,7 +191,7 @@ ul { padding-left: 1.2em; }
 .hero .btn-ghost:hover { background: var(--cream); color: var(--green) !important; }
 @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 36px 0 44px; } }
 
-.page { padding: 40px 0 64px; }
+.page { padding-top: 40px; padding-bottom: 64px; }
 .prose { max-width: 760px; }
 .prose h2 { margin-top: 1.6em; }
 .prose h3 { margin-top: 1.3em; }
@@ -228,7 +232,8 @@ table.simple th { background: var(--cream); color: var(--green); font-weight: 60
 .form-card fieldset { border: none; padding: 0; margin: 0 0 18px; }
 .form-card legend { font-family: var(--serif); font-size: 1.35rem; color: var(--green); font-weight: 600; margin-bottom: 10px; padding: 0; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; margin: 8px 0; }
-.check input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--green); }
+.check { padding: 4px 0; cursor: pointer; }
+.check input { margin-top: 2px; width: 22px; height: 22px; flex: none; accent-color: var(--green); }
 .form-msg { display: none; padding: 16px 18px; border-radius: 12px; margin-top: 14px; }
 .form-msg.show { display: block; }
 .form-msg.success { background: #e7f3ec; color: #1f5a37; border: 1px solid #b9dcc7; }
@@ -259,3 +264,23 @@ table.simple th { background: var(--cream); color: var(--green); font-weight: 60
 .rate-label { display: block; font-size: .85rem; color: var(--muted); margin-top: 2px; }
 .rate-note { grid-column: 1 / -1; background: var(--cream); margin: 0; padding: 12px 16px; font-size: .9rem; }
 @media (max-width: 560px) { .rate-card { grid-template-columns: 1fr; } }
+
+/* ---------- Phones: iPhone (Safari) & Android (Chrome) ---------- */
+/* Respect the notch / rounded corners in landscape (needs viewport-fit=cover) */
+.container { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+/* iOS Safari: empty date/time inputs collapse and centre their text; keep them full-size and left-aligned */
+.field input[type="date"], .field input[type="time"] { -webkit-appearance: none; appearance: none; min-height: 46px; display: block; line-height: 1.2; }
+.field input::-webkit-date-and-time-value { text-align: left; }
+.field select { -webkit-appearance: none; appearance: none; padding-right: 36px; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%235d5a53%27 stroke-width=%272%27/%3E%3C/svg%3E") no-repeat right 14px center; }
+.btn { min-height: 44px; }
+@media (max-width: 560px) {
+  .hero h1 { font-size: 2rem; }
+  .listing-head h1 { font-size: 1.9rem; }
+  .book-card, .form-card { padding: 20px 16px; }
+  .steps li { padding: 14px 14px 14px 58px; }
+  .steps li::before { left: 12px; }
+  .cta-band .hero-actions .btn { width: 100%; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .faq summary { padding: 14px 40px 14px 14px; }
+  .faq .answer { padding: 0 14px 14px; }
+}
