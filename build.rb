@@ -20,7 +20,7 @@ CONFIG = {
   "BRAND" => "300NL",
   "COMPANY" => "300NL",
   "TAGLINE" => "1953 Bentley · Photo &amp; Event Car",
-  "SITE_URL" => "https://www.300nl.com",             # <-- CHANGE to your real web address (no trailing slash)
+  "SITE_URL" => "https://300nl.github.io",           # <-- your web address (no trailing slash)
   # Leave "" when the site lives at the root of its address (a custom domain, or a username.github.io repo).
   # For a GitHub project address like https://USERNAME.github.io/REPO set this to "/REPO"
   # and SITE_URL to "https://USERNAME.github.io/REPO".
