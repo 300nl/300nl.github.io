@@ -55,7 +55,6 @@ cd ~/Desktop/"MAGIC TIME ENTERPRISES" && git add -A && git commit -m "Update sit
 1. **Booking form delivery:** create a free form at formspree.io and paste its URL into `FORM_ENDPOINT`. Until you do, the form opens the visitor's email app with the request filled in.
 2. **Policies:** the 30% deposit, 14-day balance and 90-day cancellation rules are defaults. Change them to your real terms in `src/pages/book.html`.
 3. **Check every claim:** "maintained by vintage specialists", "certificate of insurance on request" and the 8 ft door figure must match your cars and coverage.
-4. **Host name:** `HOST_NAME` ("Chris") appears on car listings. Confirm or change it.
 
 ## After launch (SEO)
 
