@@ -2,18 +2,18 @@
  "path": "/wedding-photo-car/",
  "crumb": "Wedding Photo Car",
  "priority": "0.9",
- "title": "Vintage Car for Wedding Photos in Cleveland & Akron | 1953 Bentley | 300NL",
- "description": "Add a 1953 Bentley R-Type to your wedding photos. We deliver and stage the car at your Cleveland, Akron, Solon, Chagrin Falls or Hudson venue. {{HOURLY}}/hour, {{MINIMUM}} minimum."
+ "title": "Vintage Car for Wedding Photos | Cleveland & Akron | Classic Car Rental",
+ "description": "Add a classic car to your wedding photos. We deliver and stage it at your Cleveland, Akron, Solon, Chagrin Falls or Hudson venue. {{HOURLY}}/hour, {{MINIMUM}} minimum."
 } -->
 <section class="hero">
   <div class="container hero-grid">
     <div>
       <p class="eyebrow">Wedding photo car · Northeast Ohio</p>
-      <h1>A 1953 Bentley for your wedding photos</h1>
-      <p class="lead">We deliver a 1953 Bentley R-Type to your ceremony or reception venue and park it where your photographer wants it. It becomes the timeless backdrop for your portraits, bridal party shots and guest photos.</p>
+      <h1>A classic car for your wedding photos</h1>
+      <p class="lead">We deliver a vintage car to your ceremony or reception venue and park it where your photographer wants it. It becomes the timeless backdrop for your portraits, bridal party shots and guest photos.</p>
       <div class="hero-actions"><a class="btn btn-lg" href="/book/?package=wedding#request">Check your wedding date</a><a class="btn btn-ghost btn-lg" href="#package">What's included</a></div>
     </div>
-    <img class="hero-photo" src="/images/photos/wedding-kiss.jpg" alt="Bride and groom kissing beside the 1953 Bentley R-Type at their wedding photo session" width="1200" height="780">
+    <img class="hero-photo" src="/images/cars/1953-bentley-r-type/wedding-kiss.jpg" alt="Bride and groom kissing beside the 1953 Bentley R-Type at their wedding photo session" width="1200" height="780">
   </div>
 </section>
 
@@ -22,7 +22,7 @@
     <div class="quick-facts">
       <h2>Quick facts</h2>
       <ul>
-        <li><strong>Car:</strong> 1953 Bentley R-Type Standard Steel Saloon</li>
+        <li><strong>Cars:</strong> {{CAR_LIST}}</li>
         <li><strong>Service:</strong> parked photo backdrop and display. No rides or chauffeur service.</li>
         <li><strong>Rates:</strong> {{HOURLY}} per hour on site · {{MINIMUM}} minimum · {{FULL_DAY}} for a full day (up to {{FULL_DAY_HOURS}} hours)</li>
         <li><strong>Area:</strong> Cleveland, Akron and all towns within {{RADIUS_MI}} miles of {{CITY}}, OH. Delivery included.</li>
@@ -30,12 +30,15 @@
       </ul>
     </div>
 
-    <h2>Why a vintage Bentley makes wedding photos</h2>
-    <p>The tall chrome radiator, long flowing wings and a cabin of leather and polished walnut give your album an old-world, English-country-wedding feel that modern cars can't. It photographs beautifully in every season and every light, from golden hour on a lawn to the front steps of a downtown cathedral.</p>
+    <h2>Why a classic car makes wedding photos</h2>
+    <p>Chrome, curves and hand-finished interiors give your album a timeless feel that modern cars can't. A classic photographs beautifully in every season and every light, from golden hour on a lawn to the front steps of a downtown cathedral.</p>
     <p>Couples use it for portraits leaning on the car, "just married" shots through the open rear door, the bridal party lined up alongside, and guests taking their own photos during cocktail hour.</p>
 
     <h2 id="package">What's included</h2>
     {{CARDS:wedding}}
+
+    <h2>Choose your car</h2>
+    {{CAR_GRID:wedding}}
 
     <h2>Pricing</h2>
     {{RATE_CARD}}
@@ -59,9 +62,9 @@
     <p class="small muted">Many locations require permits or have vehicle rules. Please check with each site. We're not affiliated with any venue listed.</p>
 
     <h2>Wedding FAQ</h2>
-    <details class="faq"><summary>How much is a vintage car for wedding photos in Cleveland?</summary><div class="answer"><p>{{HOURLY}} per hour while the car is on site, with a {{MINIMUM}} minimum (which covers up to {{MIN_HOURS}} hours) and a flat {{FULL_DAY}} for a full day of up to {{FULL_DAY_HOURS}} hours. The same rates apply to weddings, prom photos, photo and video shoots, film and events. Delivery within {{RADIUS_MI}} miles of {{CITY}}, Ohio, set-up and an on-site attendant are included.</p></div></details>
-    <details class="faq"><summary>Can the Bentley take us from the ceremony to the reception?</summary><div class="answer"><p>No. {{COMPANY}} rents the Bentley as a parked photo prop and display car only. We don't provide rides or chauffeur service.</p></div></details>
-    <details class="faq"><summary>Can we sit in the car for photos?</summary><div class="answer"><p>Yes. The rear cabin is roomy, and our attendant will help arrange your dress or train for the shot.</p></div></details>
+    <details class="faq"><summary>How much is a vintage car for wedding photos in Cleveland?</summary><div class="answer"><p>{{HOURLY}} per hour while the car is on site, with a {{MINIMUM}} minimum (which covers up to {{MIN_HOURS}} hours) and a flat {{FULL_DAY}} for a full day of up to {{FULL_DAY_HOURS}} hours. The same rates apply to weddings, prom photos, photo and video shoots, film and events. Delivery within {{RADIUS_MI}} miles of {{CITY}}, Ohio, set-up and an on-site attendant are included. Each car's page shows its exact rates.</p></div></details>
+    <details class="faq"><summary>Can the car take us from the ceremony to the reception?</summary><div class="answer"><p>No. {{BRAND}} rents its cars as parked photo props and display cars only. We don't provide rides or chauffeur service.</p></div></details>
+    <details class="faq"><summary>Can we sit in the car for photos?</summary><div class="answer"><p>Yes. Our attendant will help arrange your dress or train for the shot.</p></div></details>
     <details class="faq"><summary>What if it rains on our wedding day?</summary><div class="answer"><p>Light rain often makes for beautiful photos if there's a covered spot nearby. In snow, ice or severe weather you can reschedule or receive a full refund.</p></div></details>
   </div>
   {{BOOK_WIDGET:wedding}}

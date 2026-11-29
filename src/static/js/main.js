@@ -1,8 +1,8 @@
-/* 300NL — site behaviour.
-   Prices, blocked dates and the form endpoint come from window.MTB (written by build.rb from config). */
+/* Northeast Ohio Classic Car Rental — site behaviour.
+   Cars, prices, blocked dates and the form endpoint come from window.MTB (written by build.rb from CONFIG and CARS). */
 (function () {
   "use strict";
-  var C = window.MTB || { packages: [], booked: [], depositPct: 30, minLeadDays: 2, endpoint: "", email: "", maxHours: 8 };
+  var C = window.MTB || { packages: [], cars: [], depositPct: 30, minLeadDays: 2, endpoint: "", email: "" };
 
   /* ---------- Mobile nav ---------- */
   var toggle = document.querySelector(".nav-toggle");
@@ -24,43 +24,53 @@
     for (var i = 0; i < C.packages.length; i++) if (C.packages[i].id === id) return C.packages[i];
     return C.packages[0];
   }
+  function carBySlug(slug) {
+    for (var i = 0; i < C.cars.length; i++) if (C.cars[i].slug === slug) return C.cars[i];
+    return null;
+  }
   function isoDate(d) {
     var m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
     return d.getFullYear() + "-" + m + "-" + day;
   }
-  /* One rate card for every service: hourly, with a minimum charge and a full-day cap. */
-  function priceFor(h) {
-    var base = h * C.hourly;
-    if (base <= C.minimum) return { total: C.minimum, rule: "min" };
-    if (base >= C.fullDay) return { total: C.fullDay, rule: "day" };
+  /* Each car: hourly rate, with a minimum charge and a full-day cap. Same rates for every service. */
+  function priceFor(car, h) {
+    var base = h * car.hourly;
+    if (base <= car.minimum) return { total: car.minimum, rule: "min" };
+    if (base >= car.fullDay) return { total: car.fullDay, rule: "day" };
     return { total: base, rule: "hourly" };
   }
-  function quote(pkgId, hours) {
+  function quote(car, pkgId, hours) {
     var p = pkgById(pkgId);
-    if (!p) return null;
-    var h = Math.min(C.fullDayHours, Math.max(1, Number(hours) || C.defaultHours));
-    var pr = priceFor(h);
+    if (!p || !car) return null;
+    var h = Math.min(car.fullDayHours, Math.max(1, Number(hours) || C.defaultHours));
+    var pr = priceFor(car, h);
     var deposit = Math.round(pr.total * C.depositPct / 100);
-    return { pkg: p, hours: h, base: h * C.hourly, rule: pr.rule, total: pr.total, deposit: deposit, balance: pr.total - deposit };
+    return { car: car, pkg: p, hours: h, base: h * car.hourly, rule: pr.rule, total: pr.total, deposit: deposit, balance: pr.total - deposit };
   }
-  function dateState(value) {
+  function dateState(value, car) {
     if (!value) return { ok: null, msg: "" };
     var min = new Date(); min.setHours(0, 0, 0, 0); min.setDate(min.getDate() + C.minLeadDays);
     var picked = new Date(value + "T00:00:00");
     if (picked < min) return { ok: false, msg: "Please choose a date at least " + C.minLeadDays + " days out — or call us for last-minute requests." };
-    if (C.booked.indexOf(value) !== -1) return { ok: false, msg: "Sorry — the Bentley is already reserved that day. Try another date." };
+    if (car && car.booked.indexOf(value) !== -1) return { ok: false, msg: "Sorry — the " + car.name + " is already reserved that day. Try another date" + (C.cars.length > 1 ? " or another car." : ".") };
     return { ok: true, msg: "Looks open! We confirm every date personally within 24 hours." };
   }
 
-  /* ---------- Quote widgets (listing sidebar + booking form) ---------- */
+  /* ---------- Quote widgets (car page sidebar + booking form) ---------- */
+  var qs = new URLSearchParams(location.search);
   document.querySelectorAll("[data-quote]").forEach(function (form) {
+    var carIn = form.querySelector("[name=car]");      // <select> or hidden <input> on a car page
     var pkgSel = form.querySelector("[name=package]");
     var hoursSel = form.querySelector("[name=hours]");
     var dateIn = form.querySelector("[name=event_date]");
+    var startIn = form.querySelector("[name=start_time]");
     var status = form.querySelector("[data-date-status]");
     var out = form.querySelector("[data-quote-out]");
     var hidden = form.querySelector("[name=estimated_total]");
 
+    function currentCar() { return (carIn && carBySlug(carIn.value)) || C.cars[0]; }
+
+    if (carIn && carIn.tagName === "SELECT" && qs.get("car") && carBySlug(qs.get("car"))) carIn.value = qs.get("car");
     if (pkgSel && !pkgSel.options.length) {
       C.packages.forEach(function (p) {
         var o = document.createElement("option");
@@ -74,62 +84,67 @@
       dateIn.min = isoDate(min);
     }
 
+    // Hours list shows the price for each length with the selected car's rates.
     function fillHours() {
-      if (!hoursSel || hoursSel.options.length) return;
-      for (var h = 1; h <= C.fullDayHours; h++) {
-        var o = document.createElement("option"), pr = priceFor(h);
+      if (!hoursSel) return;
+      var car = currentCar(), keep = Number(hoursSel.value) || C.defaultHours;
+      hoursSel.innerHTML = "";
+      for (var h = 1; h <= car.fullDayHours; h++) {
+        var o = document.createElement("option"), pr = priceFor(car, h);
         o.value = h;
         o.textContent = h + (h === 1 ? " hour" : " hours") + " · " + money(pr.total) +
           (pr.rule === "min" ? " (minimum)" : pr.rule === "day" ? " (full day)" : "");
         hoursSel.appendChild(o);
       }
-      hoursSel.value = C.defaultHours;
+      hoursSel.value = Math.min(keep, car.fullDayHours);
     }
 
     function render() {
       if (!pkgSel) return;
-      var q = quote(pkgSel.value, hoursSel ? hoursSel.value : 0);
+      var car = currentCar();
+      var q = quote(car, pkgSel.value, hoursSel ? hoursSel.value : 0);
       if (!q) return;
       if (out) {
         out.innerHTML =
-          '<div class="quote-row"><span>' + q.hours + (q.hours === 1 ? " hour" : " hours") + " × " + money(C.hourly) + "</span><span>" + money(q.base) + "</span></div>" +
-          (q.rule === "min" ? '<div class="quote-row"><span>Minimum booking applies</span><span>' + money(C.minimum) + "</span></div>" : "") +
-          (q.rule === "day" ? '<div class="quote-row"><span>Full-day rate (up to ' + C.fullDayHours + " hrs)</span><span>" + money(C.fullDay) + "</span></div>" : "") +
+          (C.cars.length > 1 || (carIn && carIn.tagName === "SELECT") ? '<div class="quote-row"><span><strong>' + car.name + "</strong></span><span></span></div>" : "") +
+          '<div class="quote-row"><span>' + q.hours + (q.hours === 1 ? " hour" : " hours") + " × " + money(car.hourly) + "</span><span>" + money(q.base) + "</span></div>" +
+          (q.rule === "min" ? '<div class="quote-row"><span>Minimum booking applies</span><span>' + money(car.minimum) + "</span></div>" : "") +
+          (q.rule === "day" ? '<div class="quote-row"><span>Full-day rate (up to ' + car.fullDayHours + " hrs)</span><span>" + money(car.fullDay) + "</span></div>" : "") +
           '<div class="quote-row"><span>Delivery, set-up &amp; attendant within ' + C.radius + ' mi of ' + C.city + '</span><span>Included</span></div>' +
           '<div class="quote-row total"><span>Estimated total</span><span>' + money(q.total) + "</span></div>" +
           '<div class="quote-row due"><span>Deposit to reserve (' + C.depositPct + "%)</span><span>" + money(q.deposit) + "</span></div>" +
           '<div class="quote-row"><span>Balance due ' + C.balanceDays + ' days before</span><span>' + money(q.balance) + "</span></div>";
       }
-      if (hidden) hidden.value = money(q.total) + " (deposit " + money(q.deposit) + ")";
+      if (hidden) hidden.value = car.name + ": " + money(q.total) + " (deposit " + money(q.deposit) + ")";
       if (status && dateIn) {
-        var s = dateState(dateIn.value);
+        var s = dateState(dateIn.value, car);
         status.textContent = s.msg;
         status.className = "date-status" + (s.ok === true ? " ok" : s.ok === false ? " bad" : "");
       }
     }
 
-    // Prefill from URL (?package=wedding&date=2027-06-12&hours=4&start=14:00)
-    var qs = new URLSearchParams(location.search);
+    // Prefill from URL (?car=...&package=wedding&date=2027-06-12&hours=4&start=14:00)
     if (pkgSel && qs.get("package") && pkgById(qs.get("package")).id === qs.get("package")) pkgSel.value = qs.get("package");
     fillHours();
     if (hoursSel && qs.get("hours")) hoursSel.value = qs.get("hours");
     if (dateIn && qs.get("date")) dateIn.value = qs.get("date");
-    var startIn = form.querySelector("[name=start_time]");
     if (startIn && qs.get("start")) startIn.value = qs.get("start");
 
+    if (carIn && carIn.tagName === "SELECT") carIn.addEventListener("change", function () { fillHours(); render(); });
     if (pkgSel) pkgSel.addEventListener("change", render);
     if (hoursSel) hoursSel.addEventListener("change", render);
     if (dateIn) dateIn.addEventListener("change", render);
     render();
 
-    /* Listing widget: hand the choices to the full booking form */
+    /* Car page / widget: hand the choices to the full booking form */
     var go = form.querySelector("[data-go-book]");
     if (go) {
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        var s = dateState(dateIn && dateIn.value);
-        if (s.ok === false) { status && status.focus && dateIn.focus(); return; }
+        var s = dateState(dateIn && dateIn.value, currentCar());
+        if (s.ok === false) { if (dateIn) dateIn.focus(); return; }
         var p = new URLSearchParams();
+        p.set("car", currentCar().slug);
         p.set("package", pkgSel.value);
         if (hoursSel) p.set("hours", hoursSel.value);
         if (dateIn && dateIn.value) p.set("date", dateIn.value);
@@ -151,7 +166,7 @@
     bookForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (bookForm.querySelector("[name=_gotcha]").value) return; // spam bot
-      var d = dateState(bookForm.event_date.value);
+      var d = dateState(bookForm.event_date.value, carBySlug(bookForm.car && bookForm.car.value) || C.cars[0]);
       if (d.ok === false) { show("error", d.msg); bookForm.event_date.focus(); return; }
       if (!bookForm.checkValidity()) { bookForm.reportValidity(); return; }
 
@@ -174,7 +189,8 @@
         // No form service configured yet: open the visitor's email app with everything filled in.
         var lines = [];
         data.forEach(function (v, k) { if (k.charAt(0) !== "_" && v) lines.push(k.replace(/_/g, " ") + ": " + v); });
-        var subject = "Bentley booking request — " + (bookForm.event_date.value || "date TBD");
+        var carName = (carBySlug(bookForm.car && bookForm.car.value) || C.cars[0]).name;
+        var subject = carName + " booking request — " + (bookForm.event_date.value || "date TBD");
         location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
         show("success", "<strong>Almost done —</strong> your email app should open with your request filled in. Just press send. If nothing opened, email <a href=\"mailto:" + C.email + "\">" + C.email + "</a> or call/text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>.");
       }
@@ -187,7 +203,7 @@
   function fallback(img) {
     if (img.dataset.fellBack) return;
     img.dataset.fellBack = "1";
-    img.src = ((window.MTB && window.MTB.base) || "") + "/images/bentley-r-type-illustration.svg";
+    img.src = ((window.MTB && window.MTB.base) || "") + "/images/classic-car-illustration.svg";
     if (img.parentNode) img.parentNode.classList.add("ph-fallback");
   }
   document.querySelectorAll("img[data-fallback]").forEach(function (img) {

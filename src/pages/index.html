@@ -3,128 +3,76 @@
  "crumb": "Home",
  "priority": "1.0",
  "mobile_bar": true,
- "title": "1953 Bentley Photo Prop & Event Display Car | Cleveland & Akron, OH | 300NL",
- "description": "Rent a 1953 Bentley R-Type as a photo prop, picture car or event display piece for weddings, prom photos, shoots and events in Cleveland, Akron & Northeast Ohio. Delivered from Solon. {{HOURLY}}/hour, {{MINIMUM}} minimum."
+ "title": "Classic Car Rental Northeast Ohio | Photo & Event Cars | Cleveland & Akron",
+ "description": "Northeast Ohio Classic Car Rental: vintage cars delivered as photo props and event display pieces for weddings, prom photos, shoots and events in Cleveland, Akron & Solon. {{HOURLY}}/hour."
 } -->
-<div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li>Northeast Ohio</li><li>{{CITY}}, OH</li><li aria-current="page">1953 Bentley R-Type</li></ol></nav>
-
-  <div class="listing-head">
+<section class="hero">
+  <div class="container hero-grid">
     <div>
-      <h1>1953 Bentley R-Type for Photos &amp; Events in Cleveland &amp; Akron</h1>
-      <ul class="chips">
-        <li class="chip">{{ICON:pin}} {{CITY}}, Ohio · delivers {{RADIUS_MI}} mi</li>
-        <li class="chip">{{ICON:camera}} Photo prop &amp; display</li>
-        <li class="chip">{{ICON:user}} Attendant on site</li>
-        <li class="chip">{{ICON:cal}} One event per day</li>
+      <p class="eyebrow">Classic car rental · Northeast Ohio</p>
+      <h1>Classic cars for your photos &amp; events</h1>
+      <p class="lead">We deliver hand-picked vintage cars to your wedding venue, prom photo spot, shoot or event anywhere within {{RADIUS_MI}} miles of {{CITY}}, Ohio, including Cleveland and Akron. Each car is staged for your photographer, and our attendant stays with it the whole time.</p>
+      <div class="hero-actions"><a class="btn btn-lg" href="#cars">See our cars</a><a class="btn btn-ghost btn-lg" href="/book/#request">Check availability</a></div>
+    </div>
+    <img class="hero-photo" src="/images/cars/1953-bentley-r-type/bentley-1.jpg" alt="Bride and groom at dusk beside a two-tone green 1953 Bentley R-Type, one of our classic rental cars" width="1200" height="780">
+  </div>
+</section>
+
+<div class="container page">
+  <ul class="chips" style="margin-bottom:28px">
+    <li class="chip">{{ICON:pin}} Based in {{CITY}} · delivers {{RADIUS_MI}} mi</li>
+    <li class="chip">{{ICON:camera}} Photo prop &amp; display</li>
+    <li class="chip">{{ICON:user}} Attendant on site</li>
+    <li class="chip">{{ICON:cal}} One event per car per day</li>
+  </ul>
+
+  <section id="cars" aria-labelledby="cars-h" style="margin-bottom:56px">
+    <h2 id="cars-h">Our cars</h2>
+    <p class="muted">Choose a car to see its photos, details and price, or check dates straight away.</p>
+    {{CAR_GRID}}
+  </section>
+
+  <div class="callout" style="margin-bottom:48px"><strong>Photo prop &amp; display only.</strong> Our cars stay parked as backdrops, picture cars and display pieces. We don't offer rides or chauffeur service. Couples, students and guests are welcome to sit inside for photos.</div>
+
+  <section aria-labelledby="svc-h" style="margin-bottom:56px">
+    <h2 id="svc-h">What we do</h2>
+    {{SERVICE_CARDS}}
+  </section>
+
+  <section aria-labelledby="price-h" style="margin-bottom:56px">
+    <h2 id="price-h">Pricing</h2>
+    {{RATE_CARD}}
+  </section>
+
+  <section aria-labelledby="how-h" style="margin-bottom:56px">
+    <h2 id="how-h">How booking works</h2>
+    <ol class="steps">
+      <li><strong>Pick a car, date &amp; service</strong>Use the booking box on any car's page to see your price instantly, then send a request. No payment yet.</li>
+      <li><strong>We confirm within 24 hours</strong>{{HOST_NAME}} checks the calendar and confirms the location, ground surface and timing with you.</li>
+      <li><strong>Sign &amp; pay a {{DEPOSIT_PCT}}% deposit</strong>You get a simple rental agreement and a secure card/ACH payment link. Your date is now locked.</li>
+      <li><strong>We deliver, you shoot</strong>The balance is due {{BALANCE_DAYS}} days before. On the day, the car arrives early, gets staged, and is ready for photos.</li>
+    </ol>
+  </section>
+
+  <section id="area" class="two-col" aria-labelledby="area-h" style="margin-bottom:56px">
+    <div>
+      <h2 id="area-h">Where we deliver</h2>
+      <p>We're based in {{CITY}} and deliver within a {{RADIUS_MI}}-mile radius, from downtown Cleveland and University Circle to Akron, Hudson and the Chagrin Valley. Delivery is included in every price.</p>
+      <ul>
+        <li><a href="/cleveland-classic-car-rental/">Classic car rental in Cleveland</a> (~15 mi)</li>
+        <li><a href="/akron-classic-car-rental/">Classic car rental in Akron</a> (~22 mi)</li>
+        <li><a href="/service-area/">All {{TOWN_COUNT}} towns we serve</a></li>
       </ul>
     </div>
-    <a class="btn btn-ghost" href="#area">See service area</a>
-  </div>
+    <div>{{AREA_MAP}}</div>
+  </section>
 
-  <div class="gallery" aria-label="Photos of the 1953 Bentley R-Type">
-    <figure><img src="/images/photos/bentley-1.jpg" alt="Bride and groom at dusk beside the two-tone green 1953 Bentley R-Type with whitewall tyres" width="1200" height="800" data-fallback><figcaption>1953 Bentley R-Type Standard Steel Saloon</figcaption></figure>
-    <figure><img src="/images/photos/bentley-2.jpg" alt="Bride holding her bouquet in the open rear door of the 1953 Bentley while the groom leans on the front wing" width="1200" height="800" loading="lazy" data-fallback><figcaption>Wedding portraits</figcaption></figure>
-    <figure><img style="object-position:18% center" src="/images/photos/bentley-3.jpg" alt="Newlyweds sitting inside the Bentley on the leather rear seat" width="1200" height="800" loading="lazy" data-fallback><figcaption>Sit-inside portraits</figcaption></figure>
-    <figure><img src="/images/photos/bentley-4.jpg" alt="Couple posing at the chrome Bentley radiator grille" width="1200" height="800" loading="lazy" data-fallback><figcaption>The famous Bentley grille</figcaption></figure>
-    <figure><img src="/images/photos/bentley-5.jpg" alt="The 1953 Bentley parked on display in front of a historic stone building with arched windows" width="1200" height="800" loading="lazy" data-fallback><figcaption>On display at a venue</figcaption></figure>
-  </div>
-</div>
-
-<div class="container listing">
-  <div>
-    <section class="section" style="padding-top:0">
-      <div class="host">
-        <div class="host-avatar" aria-hidden="true">{{HOST_INITIAL}}</div>
-        <div>
-          <h3>Owned &amp; cared for by {{HOST_NAME}}</h3>
-          <p class="muted small" style="margin:0">{{COMPANY}} · {{CITY}}, Ohio · Usually replies within a few hours</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="about-h">
-      <h2 id="about-h">A rare British classic for your photos and events</h2>
-      <p>{{COMPANY}} rents out one car: a <strong>1953 Bentley R-Type Standard Steel Saloon</strong>, the post-war Bentley built at Crewe, England. It has sweeping wings, an upright chrome grille, and leather and walnut inside. We bring it to your venue or location, park it exactly where you want it, and stay with it while it does its job: being the most photographed thing at your event.</p>
-      <div class="callout"><strong>Photo prop &amp; display only.</strong> We don't offer rides or chauffeur service. The Bentley stays parked as a backdrop, a picture car or a display piece. Guests and couples are welcome to sit inside for photos.</div>
-      <p>We deliver anywhere within <strong>{{RADIUS_MI}} miles of {{CITY}}, Ohio</strong>. That covers <a href="/cleveland-classic-car-rental/">Cleveland</a>, <a href="/akron-classic-car-rental/">Akron</a>, Chagrin Falls, Hudson, Beachwood, Shaker Heights, Aurora, Twinsburg, Cuyahoga Falls and {{TOWN_COUNT}} communities in all, and delivery is included in every price.</p>
-    </section>
-
-    <section class="section" aria-labelledby="feat-h">
-      <h2 id="feat-h">What's included</h2>
-      <ul class="feature-grid">
-        <li>{{ICON:pin}}<span><strong>Delivery within {{RADIUS_MI}} miles</strong>We bring the car to your venue, home, park or set.</span></li>
-        <li>{{ICON:camera}}<span><strong>Staged for your photographer</strong>Angled, doors open, wherever the light is best.</span></li>
-        <li>{{ICON:user}}<span><strong>Attendant on site</strong>We stay with the car, move it between setups, and keep it polished.</span></li>
-        <li>{{ICON:seat}}<span><strong>Sit-inside photos</strong>Couples, students and guests can pose in the back seat.</span></li>
-        <li>{{ICON:star}}<span><strong>Ribbons &amp; signage</strong>Wedding ribbons or event signage by request.</span></li>
-        <li>{{ICON:clock}}<span><strong>Set up before you arrive</strong>The car is in place 15 minutes before your start time.</span></li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="price-h">
-      <h2 id="price-h">Pricing</h2>
-      {{RATE_CARD}}
-    </section>
-
-    <section class="section" aria-labelledby="pkg-h">
-      <h2 id="pkg-h">What we do</h2>
-      {{SERVICE_CARDS}}
-    </section>
-
-    <section class="section" aria-labelledby="how-h">
-      <h2 id="how-h">How booking works</h2>
-      <ol class="steps">
-        <li><strong>Pick your date &amp; service</strong>Use the booking box to see your price instantly, then send a request. No payment yet.</li>
-        <li><strong>We confirm within 24 hours</strong>{{HOST_NAME}} checks the calendar and confirms the location, ground surface and timing with you.</li>
-        <li><strong>Sign &amp; pay a {{DEPOSIT_PCT}}% deposit</strong>You get a simple rental agreement and a secure card/ACH payment link. Your date is now locked.</li>
-        <li><strong>We deliver, you shoot</strong>The balance is due {{BALANCE_DAYS}} days before. On the day, the car arrives early, gets staged, and is ready for photos.</li>
-      </ol>
-      <p style="margin-top:16px"><a href="/book/">Full booking details, policies &amp; request form →</a></p>
-    </section>
-
-    <section class="section" aria-labelledby="spec-h">
-      <h2 id="spec-h">The car</h2>
-      <dl class="specs">
-        <div><dt>Year</dt><dd>1953</dd></div>
-        <div><dt>Make / model</dt><dd>Bentley R-Type</dd></div>
-        <div><dt>Body</dt><dd>Standard Steel Saloon</dd></div>
-        <div><dt>Built</dt><dd>Crewe, England</dd></div>
-        <div><dt>Engine</dt><dd>4.6 L straight-six</dd></div>
-        <div><dt>Doors</dt><dd>4</dd></div>
-        <div><dt>Era look</dt><dd>1940s–1950s</dd></div>
-        <div><dt>Colour</dt><dd>{{CAR_COLOR}}</dd></div>
-      </dl>
-      <p style="margin-top:14px"><a href="/the-car/">History &amp; details of the R-Type →</a></p>
-    </section>
-
-    <section class="section" id="area" aria-labelledby="area-h">
-      <h2 id="area-h">Where we deliver</h2>
-      <p>Based in {{CITY}}, we deliver within a {{RADIUS_MI}}-mile radius, from downtown Cleveland and University Circle to Akron, Hudson and the Chagrin Valley.</p>
-      {{AREA_MAP}}
-      <p style="margin-top:14px"><a href="/service-area/">See all {{TOWN_COUNT}} towns we serve →</a></p>
-    </section>
-
-    <section class="section" aria-labelledby="rules-h">
-      <h2 id="rules-h">Good to know</h2>
-      <ul>
-        <li><strong>The car stays parked.</strong> No rides, no driving by guests. Our attendant handles all positioning.</li>
-        <li><strong>Hands-on is fine, carefully.</strong> Sitting inside and leaning gently for photos are welcome. Please no food, drinks, confetti or glitter in or on the car.</li>
-        <li><strong>Firm, level ground.</strong> Pavement is best. Lawns work when dry. Indoor venues need a drive-in door wide enough for the car.</li>
-        <li><strong>Weather:</strong> light rain is usually fine with a plan B spot under cover. In snow, ice or severe weather we'll reschedule or refund. See <a href="/book/#policies">policies</a>.</li>
-        <li><strong>Cancellation:</strong> full deposit refund up to 90 days out. After that, your deposit moves to a new date within 12 months.</li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="faq-h">
-      <h2 id="faq-h">Quick answers</h2>
-      <details class="faq"><summary>How much does it cost to rent the 1953 Bentley for photos or an event?</summary><div class="answer"><p>{{HOURLY}} per hour while the car is on site, with a {{MINIMUM}} minimum (which covers up to {{MIN_HOURS}} hours) and a flat {{FULL_DAY}} for a full day of up to {{FULL_DAY_HOURS}} hours. The same rates apply to weddings, prom photos, photo and video shoots, film and events. Delivery within {{RADIUS_MI}} miles of {{CITY}}, Ohio, set-up and an on-site attendant are included.</p></div></details>
-      <details class="faq"><summary>Can the Bentley drive us to the ceremony or prom?</summary><div class="answer"><p>No. {{COMPANY}} doesn't offer rides or chauffeur service. The Bentley is rented as a parked photo prop and display car. You're welcome to sit inside it for photos.</p></div></details>
-      <details class="faq"><summary>Do you deliver to Cleveland and Akron?</summary><div class="answer"><p>Yes. Downtown Cleveland is about 15 miles from our base in {{CITY}} and Akron is about 22 miles, so both are inside our {{RADIUS_MI}}-mile included-delivery area.</p></div></details>
-      <details class="faq"><summary>How far ahead should I book?</summary><div class="answer"><p>Saturdays from May to October and prom weekends in April–May often book months ahead. We have one car and take one event per day, so earlier is better.</p></div></details>
-      <p><a href="/faq/">All frequently asked questions →</a></p>
-    </section>
-  </div>
-
-  {{BOOK_WIDGET:wedding}}
+  <section aria-labelledby="faq-h" class="prose">
+    <h2 id="faq-h">Quick answers</h2>
+    <details class="faq"><summary>How much does it cost to rent a classic car in Northeast Ohio?</summary><div class="answer"><p>{{HOURLY}} per hour while the car is on site, with a {{MINIMUM}} minimum and a flat {{FULL_DAY}} for a full day of up to {{FULL_DAY_HOURS}} hours. Delivery within {{RADIUS_MI}} miles of {{CITY}}, set-up and an on-site attendant are included. Each car's page shows its exact rates.</p></div></details>
+    <details class="faq"><summary>Which cars can I rent?</summary><div class="answer"><p>Our current collection: {{CAR_LIST}}. We're adding more classics; every car has its own page with photos, details and price.</p></div></details>
+    <details class="faq"><summary>Do you offer rides or chauffeur service?</summary><div class="answer"><p>No. {{BRAND}} rents classic cars as parked photo props and display pieces only. You're welcome to sit inside for photos.</p></div></details>
+    <details class="faq"><summary>Do you deliver to Cleveland and Akron?</summary><div class="answer"><p>Yes. Downtown Cleveland is about 15 miles from our base in {{CITY}} and Akron is about 22 miles, so both are inside our {{RADIUS_MI}}-mile included-delivery area.</p></div></details>
+    <p><a href="/faq/">All frequently asked questions →</a></p>
+  </section>
 </div>
