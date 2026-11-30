@@ -40,7 +40,7 @@ CONFIG = {
   "RADIUS_MI" => 25,
   # Where booking requests go. Leave "" to open the visitor's email app instead.
   # Free option: create a form at https://formspree.io and paste its URL, e.g. "https://formspree.io/f/abcdwxyz"
-  "FORM_ENDPOINT" => "",
+  "FORM_ENDPOINT" => "https://formspree.io/f/xyewqynd",   # Formspree form "NEO Studio Cars bookings" -> support@spectreind.com
   "DEPOSIT_PCT" => 30,
   "BALANCE_DAYS" => 14,     # balance due this many days before the event
   "MIN_LEAD_DAYS" => 2,     # online requests must be at least this many days out

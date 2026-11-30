@@ -54,7 +54,7 @@ cd ~/Desktop/"MAGIC TIME ENTERPRISES" && git add -A && git commit -m "Update sit
 
 ## Still to do
 
-1. **Booking form delivery:** create a free form at formspree.io and paste its URL into `FORM_ENDPOINT`. Until you do, the form opens the visitor's email app with the request filled in.
+1. **Booking form delivery:** connected to Formspree (form "NEO Studio Cars bookings", https://formspree.io/f/xyewqynd), which emails each request to support@spectreind.com. The free plan covers 50 requests a month. Manage it at formspree.io (account: support@spectreind.com). The site also blocks bots itself: hidden trap field, too-fast submissions, links in messages, and one request per minute per browser.
 2. **Policies:** the 30% deposit, 14-day balance and 90-day cancellation rules are defaults. Change them to your real terms in `src/pages/book.html`.
 3. **Check every claim:** "maintained by vintage specialists", "certificate of insurance on request" and the 8 ft door figure must match your cars and coverage.
 
