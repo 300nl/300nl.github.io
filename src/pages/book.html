@@ -59,7 +59,7 @@
             <p class="form-hint">Prefer to call or text? <a href="tel:{{PHONE_E164}}"><strong>{{PHONE}}</strong></a></p>
             <div class="field-row">
               <label class="field"><span>Full name *</span><input type="text" name="name" autocomplete="name" required></label>
-              <label class="field"><span>Phone *</span><input type="tel" name="phone" autocomplete="tel" required></label>
+              <label class="field"><span>Phone *</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(440) 555-0123" pattern="[\s\(\)\+\.\-]*([0-9][\s\(\)\+\.\-]*){10,15}" title="Please enter a phone number with area code, e.g. (440) 555-0123" required></label>
             </div>
             <label class="field"><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
             <label class="field"><span>How did you hear about us?</span>
