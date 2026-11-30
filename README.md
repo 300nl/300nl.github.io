@@ -24,6 +24,8 @@ Live at **https://300nl.github.io**. Source: github.com/300nl/300nl.github.io.
 
 The new car automatically gets its own page, appears in every "Our cars" grid and the booking form's car picker, and is added to the footer, Google's structured data, the sitemap and `llms.txt`. If cars have different prices, general pages switch to "from $…" wording automatically.
 
+**One car vs. several:** while `CARS` has a single car, the site speaks in the singular ("A classic car for your photos", menu item "The Car" linking straight to its page, no car dropdown). Adding a second car switches everything to the plural automatically. In page text this is written as `[[one-car wording||several-cars wording]]`.
+
 **Blocked dates** are per car: add them to that car's `"booked"` list, e.g. `"booked" => ["2027-06-12"]`. Visitors who pick that date see "already reserved".
 
 ## Rebuild and preview

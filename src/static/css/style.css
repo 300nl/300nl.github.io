@@ -325,3 +325,8 @@ table.simple th { background: var(--cream); color: var(--green); font-weight: 60
   .brand-name { font-size: 1rem; }
   .nav-toggle { padding: 8px 10px; }
 }
+
+/* Car shown as plain text when there is only one car to choose */
+.field-static { margin: 0 0 12px; }
+.field-static span { display: block; font-size: .76rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.field-static a { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--green); text-decoration: none; }

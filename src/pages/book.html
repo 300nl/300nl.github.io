@@ -10,7 +10,7 @@
   <div class="container">
     <p class="eyebrow">Pricing &amp; booking</p>
     <h1>Reserve a classic car in four simple steps</h1>
-    <p class="lead">Choose your car, date and service, see your price instantly, and send a request. We confirm within 24 hours, and you only pay once your date is locked in.</p>
+    <p class="lead">Choose [[your date and service||your car, date and service]], see your price instantly, and send a request. We confirm within 24 hours, and you only pay once your date is locked in.</p>
   </div>
 </section>
 
@@ -18,7 +18,7 @@
   <section aria-labelledby="steps-h" style="margin-bottom:48px">
     <h2 id="steps-h">How booking works</h2>
     <ol class="steps">
-      <li><strong>1 · Send a request (free, no card)</strong>Fill in the form below with your car, date, times and location. The price estimate updates as you go.</li>
+      <li><strong>1 · Send a request (free, no card)</strong>Fill in the form below with [[your date||your car, date]], times and location. The price estimate updates as you go.</li>
       <li><strong>2 · We confirm within 24 hours</strong>We check availability and confirm access, parking surface and timing with you or your planner/photographer.</li>
       <li><strong>3 · Sign the agreement &amp; pay a {{DEPOSIT_PCT}}% deposit</strong>You'll get a short e-sign rental agreement and a secure payment link (card or bank transfer). Your date is held for you and no one else.</li>
       <li><strong>4 · Pay the balance {{BALANCE_DAYS}} days before</strong>We send a reminder with the balance link and confirm final details the week of your event. On the day, the car is delivered and staged 15 minutes before your start time.</li>
@@ -37,7 +37,7 @@
 
           <fieldset>
             <legend>Your event</legend>
-            <label class="field"><span>Car *</span><select name="car" required>{{CAR_OPTIONS}}</select></label>
+            {{CAR_FIELD}}
             <label class="field"><span>Service *</span><select name="package" required data-default="wedding"></select></label>
             <div class="field-row">
               <label class="field"><span>Event date *</span><input type="date" name="event_date" required></label>
@@ -76,7 +76,7 @@
 
       <section id="pricing" aria-labelledby="price-h" style="margin-top:48px">
         <h2 id="price-h">Pricing</h2>
-        <p>All prices include delivery of the car anywhere within {{RADIUS_MI}} miles of {{CITY}}, Ohio, set-up and staging, and our attendant on site. Your time starts when the car is in place at your location. Each car's rates cover every service.</p>
+        <p>All prices include delivery of the car anywhere within {{RADIUS_MI}} miles of {{CITY}}, Ohio, set-up and staging, and our attendant on site. Your time starts when the car is in place at your location. [[The same rates cover every service.||Each car's rates cover every service.]]</p>
         {{RATE_CARD}}
         <h3>Example totals</h3>
         {{PRICE_TABLE}}
@@ -90,7 +90,7 @@
       <section id="policies" aria-labelledby="pol-h" style="margin-top:48px">
         <h2 id="pol-h">Booking policies</h2>
         <h3>What you're renting</h3>
-        <p>Our cars are rented as <strong>parked photo props and display cars only</strong>. They are not available for rides, transportation or chauffeur service, and they're never driven by anyone other than our team.</p>
+        <p>[[Our car is rented as a <strong>parked photo prop and display car only</strong>. It is not available for rides, transportation or chauffeur service, and it's never driven by anyone other than our team.||Our cars are rented as <strong>parked photo props and display cars only</strong>. They are not available for rides, transportation or chauffeur service, and they're never driven by anyone other than our team.]]</p>
         <h3>Deposit &amp; payment</h3>
         <p>A {{DEPOSIT_PCT}}% deposit and a signed agreement reserve your date. The remaining balance is due {{BALANCE_DAYS}} days before the event. Bookings made within {{BALANCE_DAYS}} days are paid in full at booking. We accept major credit/debit cards and bank transfer.</p>
         <h3>Cancellation &amp; changes</h3>
@@ -104,7 +104,7 @@
         <p>We'll work with light rain if there's a covered spot or a quick shoot window. If there's snow, ice, road salt or a severe-weather warning, we'll move your booking to a new date or refund payments in full. Your choice.</p>
         <h3>Location requirements</h3>
         <ul>
-          <li>A firm, reasonably level surface and room for the car (allow about 17–19 ft of length for most classics). Grass is fine when dry.</li>
+          <li>A firm, reasonably level surface and room for the car [[(allow about 17 ft of length)||(allow about 17–19 ft of length for most classics)]]. Grass is fine when dry.</li>
           <li>Indoor venues and studios need a drive-in door at least 8 ft wide and venue permission.</li>
           <li>You're responsible for any venue or park permits your location requires.</li>
         </ul>
@@ -131,7 +131,7 @@
         <li>{{HOURLY}}/hour · {{MINIMUM}} minimum · {{FULL_DAY}} full day</li>
         <li>Parked photo prop &amp; display only</li>
         <li>{{DEPOSIT_PCT}}% deposit holds your date</li>
-        <li>One event per car per day</li>
+        <li>[[One event per day||One event per car per day]]</li>
       </ul>
     </aside>
   </div>

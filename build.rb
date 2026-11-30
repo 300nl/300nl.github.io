@@ -24,7 +24,7 @@ CONFIG = {
   "BRAND" => "Northeast Ohio Classic Car Rental",     # full name: page titles, Google, footer
   "BRAND_SHORT" => "NEO Classic Car Rental",          # short name: header, phone home screen
   "COMPANY" => "300NL",                               # business that operates the site
-  "TAGLINE" => "Classic cars for photos &amp; events",
+  "TAGLINE" => "[[Classic car||Classic cars]] for photos &amp; events",
   "SITE_URL" => "https://300nl.github.io",            # your web address (no trailing slash)
   # Leave "" when the site lives at the root of its address (a custom domain, or a username.github.io repo).
   # For a GitHub project address like https://USERNAME.github.io/REPO set this to "/REPO".
@@ -115,7 +115,7 @@ PACKAGES = [
     "includes" => ["Delivery & positioning on location", "Interior & exterior access for shots",
                    "Doors, boot and bonnet opened on request", "Attendant keeps it polished between setups", "Personal-use images included"] },
   { "id" => "film", "name" => "Film, TV & Commercial",
-    "blurb" => "Period-correct picture cars for film, TV, music videos and advertising.",
+    "blurb" => "[[A period-correct picture car||Period-correct picture cars]] for film, TV, music videos and advertising.",
     "includes" => ["Delivery & positioning on set", "Attendant / car wrangler on set", "Period-accurate classic vehicles",
                    "Commercial usage by agreement", "Certificate of insurance on request"] },
   { "id" => "event", "name" => "Event Display",
@@ -145,7 +145,7 @@ MAP_LABELS = ["Cleveland", "Akron", "Solon", "Chagrin Falls", "Hudson", "Kent", 
               "Beachwood", "Aurora", "Brecksville", "Cuyahoga Falls"]
 
 NAV = [
-  ["Our Cars", "/cars/"],
+  ["[[The Car||Our Cars]]", "/cars/"],
   ["Weddings", "/wedding-photo-car/"],
   ["Prom Photos", "/prom-photo-car/"],
   ["Photo &amp; Film", "/photo-shoot-car-rental/"],
@@ -284,7 +284,7 @@ def rate_card_html(car = nil)
          elsif from
            "Prices vary by car; each car's page shows its exact rates. The same rates apply to every service."
          else
-           "One price for every car and every service: weddings, prom photos, shoots, film and events."
+           "[[One price for every service||One price for every car and every service]]: weddings, prom photos, shoots, film and events."
          end
   <<~HTML
     <div class="rate-card">
@@ -338,7 +338,7 @@ def car_grid_html(package = nil)
       </article>
     HTML
   end
-  more = %(<article class="car-card car-card-soon"><div class="car-card-body"><h3>More classics coming</h3><p class="muted">We're adding to the collection. Looking for a particular era or style? <a href="mailto:#{C["EMAIL"]}">Tell us</a> and we'll let you know when it arrives.</p></div></article>)
+  more = %(<article class="car-card car-card-soon"><div class="car-card-body"><h3>More classics coming</h3><p class="muted">We're planning to add more classics. Looking for a particular era or style? <a href="mailto:#{C["EMAIL"]}">Tell us</a> and we'll let you know when it arrives.</p></div></article>)
   %(<div class="car-grid">#{cards.join}#{CARS.size < 3 ? more : ""}</div>)
 end
 
@@ -373,13 +373,23 @@ def car_options_html(selected = nil)
   CARS.map { |c| %(<option value="#{c["slug"]}"#{c == selected ? " selected" : ""}>#{h c["name"]}</option>) }.join
 end
 
+# Car chooser for forms. Several cars: a dropdown. One car: its name, plus a hidden field.
+def car_field_html(required)
+  if CARS.size == 1
+    c = CARS.first
+    %(<input type="hidden" name="car" value="#{c["slug"]}"><p class="field-static"><span>Car</span><a href="#{car_url(c)}">#{h c["name"]}</a></p>)
+  else
+    %(<label class="field"><span>Car#{required ? " *" : ""}</span><select name="car"#{required ? " required" : ""}>#{car_options_html(CARS.first)}</select></label>)
+  end
+end
+
 # Price & availability box. On a car page it is fixed to that car; elsewhere visitors pick a car.
 def book_widget_html(default_pkg, car = nil)
   r = rates_for(car || CARS.first)
   car_field = if car
                 %(<input type="hidden" name="car" value="#{car["slug"]}">)
               else
-                %(<label class="field"><span>Car</span><select name="car">#{car_options_html(CARS.first)}</select></label>)
+                car_field_html(false)
               end
   head = car ? %(<p class="book-car">#{h car["name"]}</p>) : ""
   <<~HTML
@@ -412,9 +422,9 @@ end
 def cta_html
   <<~HTML
     <section class="cta-band"><div class="container">
-    <p class="eyebrow">Each car takes one booking per day</p>
+    <p class="eyebrow">[[One booking per day||Each car takes one booking per day]]</p>
     <h2>Popular dates go months ahead — check yours now.</h2>
-    <p class="muted">Every car is booked for a single event per day, so your date is never squeezed between other bookings.</p>
+    <p class="muted">[[We take a single event per day||Every car is booked for a single event per day]], so your date is never squeezed between other bookings.</p>
     <div class="hero-actions"><a class="btn btn-lg" href="/book/#request">Check availability</a><a class="btn btn-ghost btn-lg" href="tel:#{C["PHONE_E164"]}">Call #{C["PHONE"]}</a></div>
     </div></section>
   HTML
@@ -436,6 +446,7 @@ ICONS = {
 def header_html(path)
   items = NAV.map do |label, href|
     cur = (href == path || (href == "/cars/" && path.start_with?("/cars/"))) ? ' aria-current="page"' : ""
+    href = car_url(CARS.first) if href == "/cars/" && CARS.size == 1
     %(<li><a href="#{href}"#{cur}>#{label}</a></li>)
   end.join
   items += '<li><a class="btn" href="/book/#request">Check availability</a></li>'
@@ -460,12 +471,12 @@ def footer_html
     <div class="footer-grid">
     <div>
     <p class="brand-name" style="color:#f6f1e7">#{C["BRAND"]}</p>
-    <p>Classic and vintage cars for hire as photo props and event display pieces for weddings, prom photos, photo and film shoots and events in Cleveland, Akron and Northeast Ohio. Based in #{C["CITY"]}, #{C["REGION"]}. Operated by #{C["COMPANY"]}.</p>
+    <p>[[A classic car for hire as a photo prop and event display piece||Classic and vintage cars for hire as photo props and event display pieces]] for weddings, prom photos, photo and film shoots and events in Cleveland, Akron and Northeast Ohio. Based in #{C["CITY"]}, #{C["REGION"]}. Operated by #{C["COMPANY"]}.</p>
     <p><a href="tel:#{C["PHONE_E164"]}">#{C["PHONE"]}</a><br><a href="mailto:#{C["EMAIL"]}">#{C["EMAIL"]}</a></p>
     </div>
-    <div><h3>Our cars</h3><ul>
+    <div><h3>[[Our car||Our cars]]</h3><ul>
     #{cars}
-    <li><a href="/cars/">See all cars</a></li>
+    [[||<li><a href="/cars/">See all cars</a></li>]]
     </ul><h3 style="margin-top:18px">Services</h3><ul>
     <li><a href="/wedding-photo-car/">Wedding photo car</a></li>
     <li><a href="/prom-photo-car/">Prom &amp; homecoming photos</a></li>
@@ -506,7 +517,7 @@ def business_ld
     "name" => C["BRAND"],
     "alternateName" => [C["BRAND_SHORT"], C["COMPANY"]],
     "legalName" => C["COMPANY"],
-    "description" => "Classic car rental in Northeast Ohio: vintage cars for hire as parked photo props, picture cars and event display pieces (no passenger rides or chauffeur service) for weddings, prom photos, photo and film shoots and events within #{C["RADIUS_MI"]} miles of #{C["CITY"]}, Ohio, including Cleveland and Akron. Current fleet: #{car_list_text}.",
+    "description" => "Classic car rental in Northeast Ohio: [[a vintage car for hire as a parked photo prop, picture car and event display piece||vintage cars for hire as parked photo props, picture cars and event display pieces]] (no passenger rides or chauffeur service) for weddings, prom photos, photo and film shoots and events within #{C["RADIUS_MI"]} miles of #{C["CITY"]}, Ohio, including Cleveland and Akron. [[Current car||Current fleet]]: #{car_list_text}.",
     "url" => C["SITE_URL"] + "/",
     "telephone" => C["PHONE_E164"],
     "email" => C["EMAIL"],
@@ -602,7 +613,7 @@ end
 def crumbs_html(meta, car = nil)
   return "" if meta["path"] == "/" || meta["path"] == "/404"
   if car
-    return %(<nav class="crumbs container" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/cars/">Our cars</a></li><li aria-current="page">#{h car["name"]}</li></ol></nav>)
+    return %(<nav class="crumbs container" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/cars/">[[Our car||Our cars]]</a></li><li aria-current="page">#{h car["name"]}</li></ol></nav>)
   end
   %(<nav class="crumbs container" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">#{h meta["crumb"]}</li></ol></nav>)
 end
@@ -738,6 +749,7 @@ def render_tokens(text)
     "{{PRICE_TABLE}}" => price_table_html,
     "{{CAR_GRID}}" => car_grid_html,
     "{{CAR_OPTIONS}}" => car_options_html(CARS.first),
+    "{{CAR_FIELD}}" => car_field_html(true),
     "{{CAR_COUNT}}" => CARS.size.to_s,
     "{{CAR_LIST}}" => h(car_list_text),
     "{{TOWN_COUNT}}" => TOWNS_IN.size.to_s,
@@ -760,13 +772,13 @@ def render_tokens(text)
 end
 
 def llms_extra(pages)
-  lines = ["", "## Cars", ""]
+  lines = ["", "[[## Car||## Cars]]", ""]
   CARS.each do |c|
     lines << "- [#{c["full_name"]}](#{C["SITE_URL"]}#{car_url(c)}): #{c["tagline"]} #{rate_line(c)}."
   end
   lines << "" << "## Pricing (USD; delivery within the service area, set-up and an on-site attendant included)" << ""
   lines << "- Default: #{money(C["HOURLY_RATE"])} per hour on site, #{money(C["MINIMUM"])} minimum, #{money(C["FULL_DAY"])} full day (up to #{C["FULL_DAY_HOURS"]} hours)"
-  lines << "- Each car's page lists its exact rates. The same rates apply to every service:"
+  lines << "- [[The car's page lists its exact rates||Each car's page lists its exact rates]]. The same rates apply to every service:"
   PACKAGES.each { |p| lines << "  - #{p["name"]}: #{p["blurb"]}" }
   lines << "" << "## Towns served (approx. straight-line miles from #{C["CITY"]}, OH)" << ""
   lines << TOWNS_IN.map { |n, _, _, d| "#{n} (~#{d.round} mi)" }.join(", ")
@@ -794,13 +806,20 @@ def parse_page(raw, name)
   [m[1], raw[m.end(0)..-1]]
 end
 
+# Wording switch: write "[[one car text||several cars text]]" anywhere (pages, template,
+# CONFIG, this file). While CARS has one entry the first part is used; add a second car and
+# every switch flips to the second part automatically.
+def one_or_many(text)
+  text.gsub(/\[\[(.*?)\|\|(.*?)\]\]/m) { CARS.size == 1 ? $1 : $2 }
+end
+
 def write_page(path, html)
   dest = if path == "/" then File.join(OUT, "index.html")
          elsif path == "/404" then File.join(OUT, "404.html")
          else File.join(OUT, path.gsub(%r{\A/|/\z}, ""), "index.html")
          end
   FileUtils.mkdir_p(File.dirname(dest))
-  File.write(dest, with_base_path(html))
+  File.write(dest, with_base_path(one_or_many(html)))
 end
 
 def build
@@ -864,7 +883,7 @@ def build
       { "src" => "#{base}/images/icons/icon-maskable-512.png", "sizes" => "512x512", "type" => "image/png", "purpose" => "maskable" },
     ]))
   File.write(File.join(OUT, "llms.txt"),
-             render_tokens(File.read(File.join(SRC, "llms.txt"), encoding: "utf-8")) + llms_extra(pages))
+             one_or_many(render_tokens(File.read(File.join(SRC, "llms.txt"), encoding: "utf-8")) + llms_extra(pages)))
   puts "Done: #{pages.size} pages (#{CARS.size} car#{CARS.size == 1 ? "" : "s"}) -> #{OUT}"
 end
 
