@@ -589,7 +589,7 @@ def car_ld(car)
     "vehicleEngine" => { "@type" => "EngineSpecification", "name" => car["engine"] },
     "image" => car["photos"].first(3).map { |p| C["SITE_URL"] + car_img(car, p["file"]) },
     "description" => "#{car["full_name"]} available as a parked photo prop, picture car and event display piece in Cleveland, Akron and Northeast Ohio. #{car["summary"]}",
-    "offers" => { "@type" => "Offer", "priceCurrency" => "USD", "priceSpecification" => price_spec(car),
+    "offers" => { "@type" => "Offer", "price" => rates_for(car)["HOURLY_RATE"], "priceCurrency" => "USD", "priceSpecification" => price_spec(car),
                   "availability" => "https://schema.org/InStock", "url" => "#{C["SITE_URL"]}/book/?car=#{car["slug"]}",
                   "seller" => { "@id" => C["SITE_URL"] + "/#business" } },
   }
@@ -606,6 +606,26 @@ def faq_ld(body)
     { "@type" => "Question", "name" => strip_tags(q),
       "acceptedAnswer" => { "@type" => "Answer", "text" => strip_tags(a) } }
   } }
+end
+
+# Service pages -> which services they describe (adds schema.org Service entries for Google & AI).
+SERVICE_SCHEMA = {
+  "/wedding-photo-car/" => %w[wedding], "/prom-photo-car/" => %w[prom],
+  "/photo-shoot-car-rental/" => %w[photo film], "/event-display-car/" => %w[event],
+}
+def service_ld(pkg, url)
+  {
+    "@type" => "Service",
+    "@id" => "#{url}#service-#{pkg["id"]}",
+    "name" => "#{pkg["name"]} rental in Northeast Ohio",
+    "serviceType" => pkg["name"],
+    "description" => "#{pkg["blurb"]} Includes: #{pkg["includes"].join(", ")}. Parked photo prop and display only; no rides or chauffeur service.",
+    "provider" => { "@id" => C["SITE_URL"] + "/#business" },
+    "areaServed" => [{ "@type" => "City", "name" => "Cleveland, OH" }, { "@type" => "City", "name" => "Akron, OH" },
+                     { "@type" => "City", "name" => "#{C["CITY"]}, OH" }, { "@type" => "State", "name" => "Ohio" }],
+    "offers" => { "@type" => "Offer", "price" => LOWEST_HOURLY, "priceCurrency" => "USD", "priceSpecification" => price_spec(CARS.first), "url" => "#{C["SITE_URL"]}/book/?package=#{pkg["id"]}" },
+    "url" => url,
+  }
 end
 
 def jsonld(meta, body, url, car = nil)
@@ -630,6 +650,10 @@ def jsonld(meta, body, url, car = nil)
   if meta["path"] == "/cars/" || meta["path"] == "/"
     graph << { "@type" => "ItemList", "name" => "Our classic cars",
                "itemListElement" => CARS.each_with_index.map { |c, i| { "@type" => "ListItem", "position" => i + 1, "url" => C["SITE_URL"] + car_url(c), "name" => c["full_name"] } } }
+  end
+  (SERVICE_SCHEMA[meta["path"]] || []).each do |id|
+    pkg = PACKAGES.find { |p| p["id"] == id }
+    graph << service_ld(pkg, url) if pkg
   end
   f = faq_ld(body)
   graph << f if f
@@ -707,6 +731,7 @@ def page_html(meta, body, car = nil)
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="apple-mobile-web-app-title" content="#{h C["BRAND_SHORT"]}">
     <link rel="alternate" type="text/plain" title="Plain-text summary for AI assistants" href="/llms.txt">
+    <link rel="alternate" type="text/plain" title="Full site text for AI assistants" href="/llms-full.txt">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -812,7 +837,7 @@ def llms_extra(pages)
   pages.reject { |p| p["path"] == "/404" }.each do |p|
     lines << "- [#{p["path"] == "/" ? "Home" : p["crumb"]}](#{C["SITE_URL"]}#{p["path"]}): #{p["description"]}"
   end
-  lines << "" << "Last updated: #{TODAY}" << ""
+  lines << "" << "Full text of every page: #{C["SITE_URL"]}/llms-full.txt" << "Last updated: #{TODAY}" << ""
   lines.join("\n")
 end
 
@@ -822,6 +847,7 @@ def with_base_path(html)
   base = C["BASE_PATH"].to_s.chomp("/")
   return html if base.empty?
   html.gsub(/\b(href|src|action|data-go-book)="\/(?!\/)/) { %(#{$1}="#{base}/) }
+      .gsub(/\bsrcset="([^"]+)"/) { %(srcset="#{$1.gsub(%r{(\A|, )/}) { "#{$1}#{base}/" }}") }
       .gsub(/url=\/(?!\/)/) { "url=#{base}/" }
       .gsub(/location\.replace\("\/(?!\/)/) { "location.replace(\"#{base}/" }
 end
@@ -839,13 +865,92 @@ def one_or_many(text)
   text.gsub(/\[\[(.*?)\|\|(.*?)\]\]/m) { CARS.size == 1 ? $1 : $2 }
 end
 
+# ---------- images: real sizes, phone-sized copies, priority loading ----------
+# Reads a JPEG's pixel size from its header (no extra tools needed).
+def jpeg_size(path)
+  File.open(path, "rb") do |io|
+    return nil unless io.read(2) == "\xFF\xD8".b
+    loop do
+      marker = io.read(2) or return nil
+      break if marker.getbyte(0) != 0xFF
+      code = marker.getbyte(1)
+      len = io.read(2).unpack1("n")
+      if (0xC0..0xCF).cover?(code) && ![0xC4, 0xC8, 0xCC].include?(code)
+        io.read(1)
+        h, w = io.read(4).unpack("nn")
+        return [w, h]
+      end
+      io.seek(len - 2, IO::SEEK_CUR)
+    end
+  end
+  nil
+end
+
+IMG_SIZES = "(max-width: 760px) 100vw, 720px"
+
+# For every car photo on a page: set its true width/height (stops the layout jumping while
+# it loads) and, when a "-800" copy exists, let phones download that smaller file.
+# The first photo on each page loads first (it's what visitors see straight away).
+def responsive_images(html)
+  first = true
+  html.gsub(%r{<img\b[^>]*\bsrc="(/images/cars/[^"]+?)(\.jpg)"[^>]*>}) do |tag|
+    base, ext = $1, $2
+    orig = File.join(SRC, "static", base + ext)
+    small = File.join(SRC, "static", base + "-800" + ext)
+    t = tag.dup
+    if (wh = (File.exist?(orig) && jpeg_size(orig)))
+      t = t.sub(/\bwidth="\d+"/, %(width="#{wh[0]}")).sub(/\bheight="\d+"/, %(height="#{wh[1]}"))
+      if File.exist?(small)
+        t = t.sub(/<img\b/, %(<img srcset="#{base}-800#{ext} 800w, #{base}#{ext} #{wh[0]}w" sizes="#{IMG_SIZES}"))
+      end
+    end
+    if first && html.index(tag) > (html.index("<main") || 0)
+      t = t.sub(/ loading="lazy"/, "").sub(/<img\b/, %(<img fetchpriority="high"))
+      first = false
+    end
+    t
+  end
+end
+
 def write_page(path, html)
   dest = if path == "/" then File.join(OUT, "index.html")
          elsif path == "/404" then File.join(OUT, "404.html")
          else File.join(OUT, path.gsub(%r{\A/|/\z}, ""), "index.html")
          end
   FileUtils.mkdir_p(File.dirname(dest))
-  File.write(dest, with_base_path(one_or_many(html)))
+  File.write(dest, with_base_path(responsive_images(one_or_many(html))))
+end
+
+def page_file(path)
+  path == "/" ? File.join(OUT, "index.html") : File.join(OUT, path.gsub(%r{\A/|/\z}, ""), "index.html")
+end
+
+# Turns each finished page into plain text with simple Markdown headings and bullets.
+def page_text(html)
+  main = html[%r{<main\b.*?</main>}m].to_s
+  main = main.gsub(%r{<(script|style|svg|button|select|form)\b.*?</\1>}m, " ")
+             .gsub(%r{<nav class="crumbs.*?</nav>}m, " ")
+             .gsub(%r{<figure class="(carousel-slide|area-map)".*?</figure>}m, " ")
+             .gsub(%r{<div class="gallery".*?</div>\s*(?=</div>)}m, " ")
+             .gsub(%r{<div class="(carousel-dots|mobile-bar)".*?</div>}m, " ")
+  main = main.gsub(%r{<h([1-3])[^>]*>(.*?)</h\1>}m) { "\n\n#{"#" * ($1.to_i + 2)} #{$2}\n" }
+             .gsub(%r{<summary>(.*?)</summary>}m) { "\n\n**#{$1}**\n" }
+             .gsub(%r{<li[^>]*>}, "\n- ").gsub(%r{</(p|div|section|ul|ol|details|table|tr)>}, "\n")
+             .gsub(%r{<(td|th)[^>]*>}, " | ").gsub(%r{<br\s*/?>}, "\n")
+  text = CGI.unescapeHTML(main.gsub(/<[^>]+>/, " "))
+  text.gsub(/[ \t]+/, " ").gsub(/ ([,.;:!?)])/, '\1').gsub(/\( /, "(").gsub(/ *\n */, "\n").gsub(/\n{3,}/, "\n\n").strip
+end
+
+def llms_full(pages)
+  out = ["# #{C["BRAND"]}: full site text", "",
+         "> Every page of #{C["SITE_URL"]} as plain text, for AI assistants. Summary: #{C["SITE_URL"]}/llms.txt", "",
+         "Contact: #{C["PHONE"]} · #{C["EMAIL"]} · Based in #{C["CITY"]}, #{C["REGION"]} · Last updated #{TODAY}", ""]
+  pages.reject { |p| p["path"] == "/404" }.sort_by { |p| -p.fetch("priority", "0.7").to_f }.each do |p|
+    html = File.read(page_file(p["path"]), encoding: "utf-8")
+    title = CGI.unescapeHTML(html[%r{<title>(.*?)</title>}m, 1].to_s)
+    out << "---" << "" << "## #{title}" << "URL: #{C["SITE_URL"]}#{p["path"]}" << "" << page_text(html) << ""
+  end
+  out.join("\n") + "\n"
 end
 
 def build
@@ -885,11 +990,18 @@ def build
   # Forwarding pages for old addresses
   REDIRECTS.each { |from, to| write_page(from, redirect_html(to)) }
 
+  # Sitemap with the photos on each page (helps them appear in Google Images)
   urls = pages.reject { |p| p["path"] == "/404" }.map do |p|
-    "<url><loc>#{C["SITE_URL"]}#{p["path"]}</loc><lastmod>#{TODAY}</lastmod><priority>#{p.fetch("priority", "0.7")}</priority></url>"
+    html = File.read(page_file(p["path"]), encoding: "utf-8")
+    imgs = html.scan(%r{<img\b[^>]*\bsrc="[^"]*?(/images/cars/[^"]+\.jpg)"}).flatten.uniq
+    img_xml = imgs.map { |i| "<image:image><image:loc>#{C["SITE_URL"]}#{i}</image:loc></image:image>" }.join
+    "<url><loc>#{C["SITE_URL"]}#{p["path"]}</loc><lastmod>#{TODAY}</lastmod><priority>#{p.fetch("priority", "0.7")}</priority>#{img_xml}</url>"
   end.join("\n")
   File.write(File.join(OUT, "sitemap.xml"),
-             %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n#{urls}\n</urlset>\n))
+             %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n#{urls}\n</urlset>\n))
+
+  # llms-full.txt: the readable text of every page, for AI assistants
+  File.write(File.join(OUT, "llms-full.txt"), llms_full(pages))
 
   bots = %w[GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Google-Extended Applebot-Extended]
   File.write(File.join(OUT, "robots.txt"),
