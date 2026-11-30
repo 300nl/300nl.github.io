@@ -2,7 +2,7 @@
 
 A DriveShare-style site for **Northeast Ohio Studio Cars** ("NEO Studio Cars"). Classic cars are rented as parked photo props, picture cars and event display pieces (no rides or chauffeur service), with local search set up around **Cleveland, Akron and towns within 25 miles of Solon, OH**.
 
-Live at **https://300nl.github.io**. Source: github.com/300nl/300nl.github.io.
+Live at **https://www.neostudiocars.com** (domain registered at GoDaddy; DNS: four A records for @ to GitHub 185.199.108–111.153 and a www CNAME to 300nl.github.io). The old https://300nl.github.io address forwards to it. Source: github.com/300nl/300nl.github.io.
 
 ## How it's organised
 
@@ -61,7 +61,7 @@ cd ~/Desktop/"MAGIC TIME ENTERPRISES" && git add -A && git commit -m "Update sit
 ## After launch (SEO)
 
 - **Google Business Profile** (most important for "near me" and map results). Name it *Northeast Ohio Studio Cars*. Category: *Wedding service* or *Event planner*, with "Classic car photo prop rental" in the description, never *Limousine service*. Set the service area to Cleveland, Akron and Solon, and put the URL in `GOOGLE_BUSINESS`.
-- **Google Search Console:** verify the site and submit `https://300nl.github.io/sitemap.xml`. Do the same in Bing Webmaster Tools (Bing also feeds ChatGPT search).
+- **Google Search Console:** verify the site and submit `https://www.neostudiocars.com/sitemap.xml`. Do the same in Bing Webmaster Tools (Bing also feeds ChatGPT search).
 - **Reviews:** ask every client for a Google review. The site has no fake reviews or rating markup. Add real ones once you have them.
 - **Listings:** The Knot, WeddingWire, Yelp, local Facebook wedding groups, and photographer and venue "preferred vendor" lists. Each backlink helps.
 
