@@ -360,7 +360,7 @@ def car_grid_html(package = nil)
       </article>
     HTML
   end
-  more = %(<article class="car-card car-card-soon"><div class="car-card-body"><h3>More classics coming</h3><p class="muted">We're planning to add more classics. Looking for a particular era or style? <a href="mailto:#{C["EMAIL"]}">Tell us</a> and we'll let you know when it arrives.</p></div></article>)
+  more = %(<article class="car-card car-card-soon"><div class="car-card-body"><h3>More classics coming</h3><p class="muted">We're planning to add more classics. Looking for a particular era or style? Call or text <a href="tel:#{C["PHONE_E164"]}">#{C["PHONE"]}</a> and we'll let you know when it arrives.</p></div></article>)
   %(<div class="car-grid">#{cards.join}#{CARS.size < 3 ? more : ""}</div>)
 end
 
@@ -514,7 +514,7 @@ def footer_html
     <div>
     <p class="brand-name" style="color:#f6f1e7">#{C["BRAND"]}</p>
     <p>[[A classic car for hire as a photo prop and event display piece||Classic and vintage cars for hire as photo props and event display pieces]] for weddings, prom photos, photo and film shoots and events in Cleveland, Akron and Northeast Ohio. Based in #{C["CITY"]}, #{C["REGION"]}.#{C["COMPANY"] == C["BRAND"] ? "" : " Operated by #{C["COMPANY"]}."}</p>
-    <p><a href="tel:#{C["PHONE_E164"]}">#{C["PHONE"]}</a><br><a href="mailto:#{C["EMAIL"]}">#{C["EMAIL"]}</a></p>
+    <p>Call or text <a href="tel:#{C["PHONE_E164"]}">#{C["PHONE"]}</a><br><a href="/book/#request">Send a booking request</a></p>
     </div>
     <div><h3>[[Our car||Our cars]]</h3><ul>
     #{cars}
@@ -693,7 +693,7 @@ def client_config
     },
     "depositPct" => C["DEPOSIT_PCT"], "balanceDays" => C["BALANCE_DAYS"], "minLeadDays" => C["MIN_LEAD_DAYS"],
     "defaultHours" => C["DEFAULT_HOURS"], "endpoint" => C["FORM_ENDPOINT"],
-    "emailUser" => C["EMAIL"].split("@")[0].reverse, "emailDomain" => C["EMAIL"].split("@")[1].reverse, "phone" => C["PHONE"], "phoneE164" => C["PHONE_E164"], "radius" => C["RADIUS_MI"],
+    "emailUser" => (C["FORM_ENDPOINT"].empty? ? C["EMAIL"].split("@")[0].reverse : ""), "emailDomain" => (C["FORM_ENDPOINT"].empty? ? C["EMAIL"].split("@")[1].reverse : ""), "phone" => C["PHONE"], "phoneE164" => C["PHONE_E164"], "radius" => C["RADIUS_MI"],
     "city" => C["CITY"], "base" => C["BASE_PATH"]
   )
 end
@@ -826,7 +826,6 @@ def render_tokens(text)
     "{{FULL_DAY_HOURS}}" => C["FULL_DAY_HOURS"].to_s,
     "{{MIN_HOURS}}" => min_hours_text,
     "{{TODAY}}" => TODAY,
-    "{{EMAIL_SAFE}}" => C["EMAIL"].sub("@", " [at] "),
   }
   rep.each { |k, v| text = text.gsub(k) { v } }
   text = text.gsub(/\{\{BOOK_WIDGET(?::(\w+))?\}\}/) { book_widget_html($1 || "wedding") }
@@ -976,7 +975,7 @@ end
 def llms_full(pages)
   out = ["# #{C["BRAND"]}: full site text", "",
          "> Every page of #{C["SITE_URL"]} as plain text, for AI assistants. Summary: #{C["SITE_URL"]}/llms.txt", "",
-         "Contact: #{C["PHONE"]} · #{C["EMAIL"].sub("@", " [at] ")} · Based in #{C["CITY"]}, #{C["REGION"]} · Last updated #{TODAY}", ""]
+         "Contact: call or text #{C["PHONE"]}, or use the booking form at #{C["SITE_URL"]}/book/ · Based in #{C["CITY"]}, #{C["REGION"]} · Last updated #{TODAY}", ""]
   pages.reject { |p| p["path"] == "/404" }.sort_by { |p| -p.fetch("priority", "0.7").to_f }.each do |p|
     html = File.read(page_file(p["path"]), encoding: "utf-8")
     title = CGI.unescapeHTML(html[%r{<title>(.*?)</title>}m, 1].to_s)

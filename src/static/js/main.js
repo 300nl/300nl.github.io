@@ -210,7 +210,7 @@
             show("success", "<strong>Request received — thank you!</strong><br>We'll confirm availability within 24 hours and send your agreement plus a secure deposit link. Need it sooner? Call or text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>.");
           })
           .catch(function () {
-            show("error", "Something went wrong sending your request. Please call or text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a> or email <a href=\"mailto:" + C.email + "\">" + C.email + "</a>.");
+            show("error", "Something went wrong sending your request. Please call or text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>.");
           })
           .finally(function () { btn.disabled = false; btn.textContent = "Send booking request"; });
       } else {
@@ -221,7 +221,7 @@
         var subject = carName + " booking request — " + (bookForm.event_date.value || "date TBD");
         markSent();
         location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
-        show("success", "<strong>Almost done —</strong> your email app should open with your request filled in. Just press send. If nothing opened, email <a href=\"mailto:" + C.email + "\">" + C.email + "</a> or call/text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>.");
+        show("success", "<strong>Almost done —</strong> your email app should open with your request filled in. Just press send. If nothing opened, call or text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>.");
       }
     });
   }
