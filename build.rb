@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Northeast Ohio Classic Car Rental — static site builder.
+# Northeast Ohio Studio Cars — static site builder.
 #
 #     ruby build.rb        -> writes the finished website into ./public
 #
@@ -21,9 +21,9 @@ require "fileutils"
 # 1. BUSINESS SETTINGS
 # =====================================================================
 CONFIG = {
-  "BRAND" => "Northeast Ohio Classic Car Rental",     # full name: page titles, Google, footer
-  "BRAND_SHORT" => "NEO Classic Car Rental",          # short name: header, phone home screen
-  "COMPANY" => "300NL",                               # business that operates the site
+  "BRAND" => "Northeast Ohio Studio Cars",            # full name: page titles, Google, footer
+  "BRAND_SHORT" => "NEO Studio Cars",                 # short name: header, phone home screen
+  "COMPANY" => "Northeast Ohio Studio Cars",          # legal business name (copyright, Google)
   "TAGLINE" => "[[Classic car||Classic cars]] for photos &amp; events",
   "SITE_URL" => "https://300nl.github.io",            # your web address (no trailing slash)
   # Leave "" when the site lives at the root of its address (a custom domain, or a username.github.io repo).
@@ -497,7 +497,7 @@ def footer_html
     <div class="footer-grid">
     <div>
     <p class="brand-name" style="color:#f6f1e7">#{C["BRAND"]}</p>
-    <p>[[A classic car for hire as a photo prop and event display piece||Classic and vintage cars for hire as photo props and event display pieces]] for weddings, prom photos, photo and film shoots and events in Cleveland, Akron and Northeast Ohio. Based in #{C["CITY"]}, #{C["REGION"]}. Operated by #{C["COMPANY"]}.</p>
+    <p>[[A classic car for hire as a photo prop and event display piece||Classic and vintage cars for hire as photo props and event display pieces]] for weddings, prom photos, photo and film shoots and events in Cleveland, Akron and Northeast Ohio. Based in #{C["CITY"]}, #{C["REGION"]}.#{C["COMPANY"] == C["BRAND"] ? "" : " Operated by #{C["COMPANY"]}."}</p>
     <p><a href="tel:#{C["PHONE_E164"]}">#{C["PHONE"]}</a><br><a href="mailto:#{C["EMAIL"]}">#{C["EMAIL"]}</a></p>
     </div>
     <div><h3>[[Our car||Our cars]]</h3><ul>
@@ -541,7 +541,7 @@ def business_ld
     "@type" => "LocalBusiness",
     "@id" => C["SITE_URL"] + "/#business",
     "name" => C["BRAND"],
-    "alternateName" => [C["BRAND_SHORT"], C["COMPANY"]],
+    "alternateName" => [C["BRAND_SHORT"], C["COMPANY"]].uniq - [C["BRAND"]],
     "legalName" => C["COMPANY"],
     "description" => "Classic car rental in Northeast Ohio: [[a vintage car for hire as a parked photo prop, picture car and event display piece||vintage cars for hire as parked photo props, picture cars and event display pieces]] (no passenger rides or chauffeur service) for weddings, prom photos, photo and film shoots and events within #{C["RADIUS_MI"]} miles of #{C["CITY"]}, Ohio, including Cleveland and Akron. [[Current car||Current fleet]]: #{car_list_text}.",
     "url" => C["SITE_URL"] + "/",

@@ -1,4 +1,4 @@
-/* Northeast Ohio Classic Car Rental — site behaviour.
+/* Northeast Ohio Studio Cars — site behaviour.
    Cars, prices, blocked dates and the form endpoint come from window.MTB (written by build.rb from CONFIG and CARS). */
 (function () {
   "use strict";

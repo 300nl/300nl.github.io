@@ -1,6 +1,6 @@
-# Northeast Ohio Classic Car Rental: website
+# Northeast Ohio Studio Cars: website
 
-A DriveShare-style site for **Northeast Ohio Classic Car Rental** ("NEO Classic Car Rental", operated by 300NL). Classic cars are rented as parked photo props, picture cars and event display pieces (no rides or chauffeur service), with local search set up around **Cleveland, Akron and towns within 25 miles of Solon, OH**.
+A DriveShare-style site for **Northeast Ohio Studio Cars** ("NEO Studio Cars"). Classic cars are rented as parked photo props, picture cars and event display pieces (no rides or chauffeur service), with local search set up around **Cleveland, Akron and towns within 25 miles of Solon, OH**.
 
 Live at **https://300nl.github.io**. Source: github.com/300nl/300nl.github.io.
 
@@ -60,7 +60,7 @@ cd ~/Desktop/"MAGIC TIME ENTERPRISES" && git add -A && git commit -m "Update sit
 
 ## After launch (SEO)
 
-- **Google Business Profile** (most important for "near me" and map results). Name it *Northeast Ohio Classic Car Rental*. Category: *Wedding service* or *Event planner*, with "Classic car photo prop rental" in the description, never *Limousine service*. Set the service area to Cleveland, Akron and Solon, and put the URL in `GOOGLE_BUSINESS`.
+- **Google Business Profile** (most important for "near me" and map results). Name it *Northeast Ohio Studio Cars*. Category: *Wedding service* or *Event planner*, with "Classic car photo prop rental" in the description, never *Limousine service*. Set the service area to Cleveland, Akron and Solon, and put the URL in `GOOGLE_BUSINESS`.
 - **Google Search Console:** verify the site and submit `https://300nl.github.io/sitemap.xml`. Do the same in Bing Webmaster Tools (Bing also feeds ChatGPT search).
 - **Reviews:** ask every client for a Google review. The site has no fake reviews or rating markup. Add real ones once you have them.
 - **Listings:** The Knot, WeddingWire, Yelp, local Facebook wedding groups, and photographer and venue "preferred vendor" lists. Each backlink helps.

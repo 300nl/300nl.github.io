@@ -1,10 +1,10 @@
 # {{BRAND}}
 
-> {{BRAND}} ({{BRAND_SHORT}}, operated by {{COMPANY}}) rents [[a classic car as a parked photo prop, picture car and event display piece||classic and vintage cars as parked photo props, picture cars and event display pieces]] for weddings, prom and homecoming photos, photo and video shoots, film/TV/commercial productions and events in Northeast Ohio. It does NOT offer rides, transportation or chauffeur service. Based in {{CITY}}, Ohio {{POSTAL}}, it delivers to Cleveland, Akron and every town within {{RADIUS_MI}} miles of {{CITY}} at no extra charge. Pricing: {{HOURLY}} per hour on site, {{MINIMUM}} minimum, {{FULL_DAY}} for a full day (up to {{FULL_DAY_HOURS}} hours).
+> {{BRAND}} ({{BRAND_SHORT}}) rents [[a classic car as a parked photo prop, picture car and event display piece||classic and vintage cars as parked photo props, picture cars and event display pieces]] for weddings, prom and homecoming photos, photo and video shoots, film/TV/commercial productions and events in Northeast Ohio. It does NOT offer rides, transportation or chauffeur service. Based in {{CITY}}, Ohio {{POSTAL}}, it delivers to Cleveland, Akron and every town within {{RADIUS_MI}} miles of {{CITY}} at no extra charge. Pricing: {{HOURLY}} per hour on site, {{MINIMUM}} minimum, {{FULL_DAY}} for a full day (up to {{FULL_DAY_HOURS}} hours).
 
 ## Key facts
 
-- Business name: {{BRAND}} (also "{{BRAND_SHORT}}"), operated by {{COMPANY}}
+- Business name: {{BRAND}} (also "{{BRAND_SHORT}}")
 - [[Current car: {{CAR_LIST}}. It has its own page (listed below) with photos, specifications and price. More cars may be added later.||Current cars: {{CAR_LIST}}. Each car has its own page (listed below) with photos, specifications and price. More cars are being added.]]
 - Service: the car is delivered, staged and left parked as a photo backdrop or display piece. An attendant stays with it. People may sit inside for photos. No passenger rides and no chauffeur service.
 - Base: {{CITY}}, Ohio (Cuyahoga County), southeast of Cleveland.
