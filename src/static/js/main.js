@@ -2,7 +2,16 @@
    Cars, prices, blocked dates and the form endpoint come from window.MTB (written by build.rb from CONFIG and CARS). */
 (function () {
   "use strict";
-  var C = window.MTB || { packages: [], cars: [], depositPct: 30, minLeadDays: 2, endpoint: "", email: "" };
+  var C = window.MTB || { packages: [], cars: [], depositPct: 30, minLeadDays: 2, endpoint: "" };
+  function rev(t) { return String(t || "").split("").reverse().join(""); }
+  if (!C.email && C.emailUser) C.email = rev(C.emailUser) + "@" + rev(C.emailDomain);
+
+  /* ---------- Email links: rebuilt in the browser so bots can't harvest them ---------- */
+  document.querySelectorAll("a.js-email").forEach(function (a) {
+    var e = rev(a.getAttribute("data-u")) + "@" + rev(a.getAttribute("data-d"));
+    a.href = "mailto:" + e;
+    if (a.textContent.indexOf("[at]") !== -1) a.textContent = e;
+  });
 
   /* ---------- Mobile nav ---------- */
   var toggle = document.querySelector(".nav-toggle");
@@ -163,9 +172,27 @@
       msg.innerHTML = html;
       msg.scrollIntoView({ behavior: "smooth", block: "center" });
     }
+    // ---- Spam protection ----
+    var formStart = Date.now();
+    var tsField = bookForm.querySelector("[name=_form_time]");
+    var LAST_KEY = "neo-last-request";
+    function lastSent() { try { return Number(localStorage.getItem(LAST_KEY)) || 0; } catch (err) { return 0; } }
+    function markSent() { try { localStorage.setItem(LAST_KEY, String(Date.now())); } catch (err) {} }
+    function linkCount(text) { return (String(text).match(/https?:\/\/|www\.|\.(com|net|ru|xyz|top|info)\b\//gi) || []).length; }
+
     bookForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (bookForm.querySelector("[name=_gotcha]").value) return; // spam bot
+      // 1. Hidden trap field: people never see it, bots fill it in. Pretend it worked, send nothing.
+      if (bookForm.querySelector("[name=_gotcha]").value) { show("success", "<strong>Request received — thank you!</strong>"); return; }
+      // 2. Filled in faster than a person could (this form takes real people well over 10 seconds).
+      var secs = (Date.now() - formStart) / 1000;
+      if (tsField) tsField.value = Math.round(secs) + "s";
+      if (secs < 6) { show("error", "That was quick! Please check your details, then press send again."); formStart = Date.now() - 4000; return; }
+      // 3. Messages stuffed with web links are almost always spam.
+      var free = [bookForm.notes && bookForm.notes.value, bookForm.contacts && bookForm.contacts.value, bookForm.location_address && bookForm.location_address.value].join(" ");
+      if (linkCount(free) > 0) { show("error", "Please remove web links from your message and send again. You can mention a website by name."); return; }
+      // 4. One request per minute from the same browser.
+      if (Date.now() - lastSent() < 60000) { show("error", "You just sent a request, so we've got it. If you need to change something, call or text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>."); return; }
       var d = dateState(bookForm.event_date.value, carBySlug(bookForm.car && bookForm.car.value) || C.cars[0]);
       if (d.ok === false) { show("error", d.msg); bookForm.event_date.focus(); return; }
       if (!bookForm.checkValidity()) { bookForm.reportValidity(); return; }
@@ -178,6 +205,7 @@
         fetch(C.endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
           .then(function () {
+            markSent();
             bookForm.reset();
             show("success", "<strong>Request received — thank you!</strong><br>We'll confirm availability within 24 hours and send your agreement plus a secure deposit link. Need it sooner? Call or text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>.");
           })
@@ -191,6 +219,7 @@
         data.forEach(function (v, k) { if (k.charAt(0) !== "_" && v) lines.push(k.replace(/_/g, " ") + ": " + v); });
         var carName = (carBySlug(bookForm.car && bookForm.car.value) || C.cars[0]).name;
         var subject = carName + " booking request — " + (bookForm.event_date.value || "date TBD");
+        markSent();
         location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
         show("success", "<strong>Almost done —</strong> your email app should open with your request filled in. Just press send. If nothing opened, email <a href=\"mailto:" + C.email + "\">" + C.email + "</a> or call/text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>.");
       }

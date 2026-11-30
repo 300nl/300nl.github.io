@@ -562,7 +562,6 @@ def business_ld
     "description" => "Classic car rental in Northeast Ohio: [[a vintage car for hire as a parked photo prop, picture car and event display piece||vintage cars for hire as parked photo props, picture cars and event display pieces]] (no passenger rides or chauffeur service) for weddings, prom photos, photo and film shoots and events within #{C["RADIUS_MI"]} miles of #{C["CITY"]}, Ohio, including Cleveland and Akron. [[Current car||Current fleet]]: #{car_list_text}.",
     "url" => C["SITE_URL"] + "/",
     "telephone" => C["PHONE_E164"],
-    "email" => C["EMAIL"],
     "image" => C["SITE_URL"] + "/images/og-image.png",
     "logo" => C["SITE_URL"] + "/images/icons/icon-512.png",
     "priceRange" => "#{money(LOWEST_HOURLY)}/hr (#{money(LOWEST_MINIMUM)} minimum, #{money(HIGHEST_FULL_DAY)} full day)",
@@ -694,7 +693,7 @@ def client_config
     },
     "depositPct" => C["DEPOSIT_PCT"], "balanceDays" => C["BALANCE_DAYS"], "minLeadDays" => C["MIN_LEAD_DAYS"],
     "defaultHours" => C["DEFAULT_HOURS"], "endpoint" => C["FORM_ENDPOINT"],
-    "email" => C["EMAIL"], "phone" => C["PHONE"], "phoneE164" => C["PHONE_E164"], "radius" => C["RADIUS_MI"],
+    "emailUser" => C["EMAIL"].split("@")[0].reverse, "emailDomain" => C["EMAIL"].split("@")[1].reverse, "phone" => C["PHONE"], "phoneE164" => C["PHONE_E164"], "radius" => C["RADIUS_MI"],
     "city" => C["CITY"], "base" => C["BASE_PATH"]
   )
 end
@@ -827,6 +826,7 @@ def render_tokens(text)
     "{{FULL_DAY_HOURS}}" => C["FULL_DAY_HOURS"].to_s,
     "{{MIN_HOURS}}" => min_hours_text,
     "{{TODAY}}" => TODAY,
+    "{{EMAIL_SAFE}}" => C["EMAIL"].sub("@", " [at] "),
   }
   rep.each { |k, v| text = text.gsub(k) { v } }
   text = text.gsub(/\{\{BOOK_WIDGET(?::(\w+))?\}\}/) { book_widget_html($1 || "wedding") }
@@ -930,13 +930,27 @@ def responsive_images(html)
   end
 end
 
+# Spam protection: the email address never appears as plain text in the page code, so
+# address-harvesting bots can't collect it. Links are stored reversed and rebuilt by the
+# browser (main.js); without JavaScript visitors see "support [at] domain.com".
+def protect_email(html)
+  e = C["EMAIL"]
+  u, d = e.split("@")
+  html = html.gsub(%r{<a href="mailto:#{Regexp.escape(e)}">(.*?)</a>}m) do
+    label = $1 == e ? "#{u} [at] #{d}" : $1
+    %(<a class="js-email" href="/book/#request" data-u="#{u.reverse}" data-d="#{d.reverse}">#{label}</a>)
+  end
+  warn "  WARNING: plain email address still in a page" if html.include?(e)
+  html
+end
+
 def write_page(path, html)
   dest = if path == "/" then File.join(OUT, "index.html")
          elsif path == "/404" then File.join(OUT, "404.html")
          else File.join(OUT, path.gsub(%r{\A/|/\z}, ""), "index.html")
          end
   FileUtils.mkdir_p(File.dirname(dest))
-  File.write(dest, with_base_path(responsive_images(one_or_many(html))))
+  File.write(dest, with_base_path(responsive_images(protect_email(one_or_many(html)))))
 end
 
 def page_file(path)
@@ -962,7 +976,7 @@ end
 def llms_full(pages)
   out = ["# #{C["BRAND"]}: full site text", "",
          "> Every page of #{C["SITE_URL"]} as plain text, for AI assistants. Summary: #{C["SITE_URL"]}/llms.txt", "",
-         "Contact: #{C["PHONE"]} · #{C["EMAIL"]} · Based in #{C["CITY"]}, #{C["REGION"]} · Last updated #{TODAY}", ""]
+         "Contact: #{C["PHONE"]} · #{C["EMAIL"].sub("@", " [at] ")} · Based in #{C["CITY"]}, #{C["REGION"]} · Last updated #{TODAY}", ""]
   pages.reject { |p| p["path"] == "/404" }.sort_by { |p| -p.fetch("priority", "0.7").to_f }.each do |p|
     html = File.read(page_file(p["path"]), encoding: "utf-8")
     title = CGI.unescapeHTML(html[%r{<title>(.*?)</title>}m, 1].to_s)

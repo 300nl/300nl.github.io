@@ -377,3 +377,5 @@ table.simple th { background: var(--cream); color: var(--green); font-weight: 60
   .car-strip-img { width: 96px; }
   .car-strip-btn { width: 100%; }
 }
+
+.form-hint { margin: -2px 0 14px; font-size: .95rem; color: var(--muted); }

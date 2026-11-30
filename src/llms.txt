@@ -15,4 +15,4 @@
 - Cancellation: full deposit refund 90+ days out; under 90 days the deposit becomes a credit for a new date within 12 months.
 - Weather: snow, ice, road salt or severe-weather warnings mean a free reschedule or full refund.
 - Location needs: firm, level ground; indoor venues need a drive-in door at least 8 ft wide.
-- Contact: phone {{PHONE}}, email {{EMAIL}}, website {{SITE_URL}}
+- Contact: phone {{PHONE}}, email {{EMAIL_SAFE}}, website {{SITE_URL}}
