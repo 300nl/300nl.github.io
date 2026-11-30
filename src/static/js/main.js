@@ -211,3 +211,64 @@
     img.addEventListener("error", function () { fallback(img); });
   });
 })();
+
+/* Car photo carousel: swipe (native scroll-snap), arrow buttons, dots, counter, keyboard,
+   and grid photos at the top of the page that jump to their slide. */
+(function () {
+  document.querySelectorAll("[data-carousel]").forEach(function (box) {
+    var track = box.querySelector("[data-track]");
+    var slides = track.children;
+    var prev = box.querySelector("[data-prev]");
+    var next = box.querySelector("[data-next]");
+    var current = box.querySelector("[data-current]");
+    var dots = box.querySelectorAll("[data-dot]");
+    var index = 0;
+
+    // Show slide i in the counter, dots and buttons.
+    function show(i) {
+      index = i;
+      current.textContent = i + 1;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      dots.forEach(function (d, n) { if (n === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    }
+    var target = null;  // slide we are scrolling to after a button/dot click
+    function go(i, smooth) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      target = i;
+      show(i);
+      track.scrollTo({ left: i * track.clientWidth, behavior: smooth === false ? "instant" : "smooth" });
+    }
+    // After a swipe, follow wherever the track settled.
+    var timer;
+    track.addEventListener("scroll", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        if (target !== null && i !== target) return;  // still travelling to a clicked slide
+        target = null;
+        if (i !== index) show(i);
+      }, 80);
+    }, { passive: true });
+    prev.addEventListener("click", function () { go(index - 1); });
+    next.addEventListener("click", function () { go(index + 1); });
+    dots.forEach(function (d) { d.addEventListener("click", function () { go(Number(d.getAttribute("data-dot"))); }); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+    });
+    window.addEventListener("resize", function () { go(index, false); });
+
+    // Grid photos (and #photo-N links) open that photo in the carousel.
+    function openSlide(i) {
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      go(i, false);
+    }
+    document.querySelectorAll("[data-slide-link]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); openSlide(Number(a.getAttribute("data-slide-link"))); });
+    });
+    var m = location.hash.match(/^#photo-(\d+)$/);
+    if (m) setTimeout(function () { openSlide(Number(m[1]) - 1); }, 50);
+    show(0);
+  });
+})();

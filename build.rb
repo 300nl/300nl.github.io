@@ -92,6 +92,10 @@ CARS = [
       { "file" => "bentley-3.jpg", "alt" => "Newlyweds sitting inside the Bentley on the leather rear seat", "caption" => "Sit-inside portraits", "pos" => "18% center" },
       { "file" => "bentley-4.jpg", "alt" => "Couple posing at the chrome Bentley radiator grille", "caption" => "The famous Bentley grille" },
       { "file" => "bentley-5.jpg", "alt" => "The 1953 Bentley parked on display in front of a historic stone building with arched windows", "caption" => "On display at a venue" },
+      { "file" => "wedding-kiss.jpg", "alt" => "Bride and groom kissing beside the chrome grille and whitewall tyres of the 1953 Bentley", "caption" => "Grille & whitewalls" },
+      { "file" => "evening-portrait.jpg", "alt" => "Evening wedding portrait with the two-tone green Bentley, autumn trees and a stormy sky", "caption" => "Evening portraits" },
+      { "file" => "bouquet-door.jpg", "alt" => "Bride with her bouquet seated in the open rear door of the Bentley beside the groom", "caption" => "Rear-door portraits" },
+      { "file" => "mirror.jpg", "alt" => "Couple reflected in the Bentley's rear-view mirror", "caption" => "Creative detail shots" },
     ],
     "card_photo" => "bentley-2.jpg",   # photo used on "Our cars" cards
     "booked" => [],                    # dates this car is already reserved, e.g. "2027-06-12"
@@ -342,11 +346,33 @@ def car_grid_html(package = nil)
   %(<div class="car-grid">#{cards.join}#{CARS.size < 3 ? more : ""}</div>)
 end
 
+# Swipeable photo carousel with every photo in the car's list.
+def carousel_html(car)
+  photos = car["photos"]
+  n = photos.size
+  slides = photos.each_with_index.map do |p, i|
+    lazy = i.zero? ? "" : %( loading="lazy")
+    %(<figure class="carousel-slide" id="photo-#{i + 1}" role="group" aria-roledescription="slide" aria-label="#{i + 1} of #{n}: #{h p["caption"]}"><img src="#{car_img(car, p["file"])}" alt="#{h p["alt"]}" width="1200" height="800"#{lazy} data-fallback><figcaption>#{h p["caption"]}</figcaption></figure>)
+  end.join
+  dots = photos.each_index.map do |i|
+    %(<button type="button" class="carousel-dot" data-dot="#{i}" aria-label="Show photo #{i + 1}"#{i.zero? ? ' aria-current="true"' : ""}></button>)
+  end.join
+  <<~HTML
+    <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Photo gallery of the #{h car["name"]}">
+      <div class="carousel-track" data-track tabindex="0">#{slides}</div>
+      <button type="button" class="carousel-btn prev" data-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="carousel-btn next" data-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="carousel-count" aria-live="polite"><span data-current>1</span> / #{n}</p>
+      <div class="carousel-dots">#{dots}</div>
+    </div>
+  HTML
+end
+
 def gallery_html(car)
   figs = car["photos"].first(5).each_with_index.map do |p, i|
     style = p["pos"] ? %( style="object-position:#{p["pos"]}") : ""
     lazy = i.zero? ? "" : %( loading="lazy")
-    %(<figure><img#{style} src="#{car_img(car, p["file"])}" alt="#{h p["alt"]}" width="1200" height="800"#{lazy} data-fallback><figcaption>#{h p["caption"]}</figcaption></figure>)
+    %(<figure><a href="#photo-#{i + 1}" data-slide-link="#{i}" aria-label="View photo #{i + 1} in the gallery"><img#{style} src="#{car_img(car, p["file"])}" alt="#{h p["alt"]}" width="1200" height="800"#{lazy} data-fallback></a><figcaption>#{h p["caption"]}</figcaption></figure>)
   end
   %(<div class="gallery" aria-label="Photos of the #{h car["name"]}">#{figs.join}</div>)
 end
@@ -727,7 +753,7 @@ def render_car_tokens(text, car)
     "{{CAR_NAME}}" => h(car["name"]), "{{CAR_FULL_NAME}}" => h(car["full_name"]), "{{CAR_SHORT}}" => h(car["short"]), "{{CAR_SHORT_CAP}}" => h(car["short"].sub(/\A./) { |ch| ch.upcase }),
     "{{CAR_SLUG}}" => car["slug"], "{{CAR_URL}}" => car_url(car), "{{CAR_MAKE}}" => h(car["make"]),
     "{{CAR_TAGLINE}}" => h(car["tagline"]), "{{CAR_SUMMARY}}" => h(car["summary"]), "{{CAR_ERA}}" => h(car["era"]),
-    "{{CAR_COLOR}}" => h(car["color"]), "{{CAR_GALLERY}}" => gallery_html(car), "{{CAR_SPECS}}" => specs_html(car),
+    "{{CAR_COLOR}}" => h(car["color"]), "{{CAR_GALLERY}}" => gallery_html(car), "{{CAR_CAROUSEL}}" => carousel_html(car), "{{CAR_SPECS}}" => specs_html(car),
     "{{CAR_HISTORY}}" => car["history_html"].to_s, "{{CAR_RATE_CARD}}" => rate_card_html(car),
     "{{CAR_PRICE_TABLE}}" => price_table_html(car), "{{CAR_BOOK_WIDGET}}" => book_widget_html("wedding", car),
     "{{CAR_SERVICE_CARDS}}" => package_cards_html(%w[wedding prom photo event], :book, car),
