@@ -105,7 +105,7 @@ PACKAGES = [
   { "id" => "wedding", "name" => "Wedding Photo Car",
     "blurb" => "A classic car parked and staged at your ceremony or reception venue as a backdrop for portraits and guest photos.",
     "includes" => ["Delivery & set-up at your venue", "Staged where your photographer wants it",
-                   "Couple may sit inside for portraits", "White ribbons on request", "Attendant on site the whole time"] },
+                   "Couple may sit inside for portraits", "Attendant on site the whole time"] },
   { "id" => "prom", "name" => "Prom & Homecoming Photos",
     "blurb" => "The centrepiece for your pre-dance photo session at a home, park or group meet-up.",
     "includes" => ["Delivery & set-up at the photo spot", "Group and couple photos with the car",
