@@ -46,7 +46,7 @@
             </div>
             <p class="date-status" data-date-status aria-live="polite"></p>
             <div class="field-row">
-              <label class="field"><span>Car ready by *</span><input type="time" name="start_time" value="14:00" step="900" required></label>
+              <label class="field"><span>Car ready by * ({{HOURS_WINDOW}})</span><input type="time" name="start_time" value="14:00" step="900" min="{{DAY_START}}" max="{{DAY_END}}" required></label>
               <label class="field"><span>Where will the car sit? *</span>
                 <select name="setting" required><option value="">Choose one</option><option>Outdoors on pavement / parking lot</option><option>Outdoors on grass</option><option>Indoors (drive-in access)</option><option>Studio</option><option>Not sure yet</option></select></label>
             </div>

@@ -62,8 +62,24 @@
     var picked = new Date(value + "T00:00:00");
     if (picked < min) return { ok: false, msg: "Please choose a date at least " + C.minLeadDays + " days out — or call us for last-minute requests." };
     if (car && car.booked.indexOf(value) !== -1) return { ok: false, msg: "Sorry — the " + car.name + " is already reserved that day. Try another date" + (C.cars.length > 1 ? " or another car." : ".") };
-    return { ok: true, msg: "Looks open! We confirm every date personally within 24 hours." };
+  return { ok: true, msg: "" };
+}
+// Booking hours window (from settings): start no earlier than dayStart, finish by dayEnd.
+function toMin(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
+function clock(mins) { var h = Math.floor(mins / 60), m = mins % 60; return ((h + 11) % 12 + 1) + (m ? ":" + (m < 10 ? "0" : "") + m : "") + (h < 12 ? "am" : "pm"); }
+function timeState(start, hours) {
+  var s = toMin(start), open = toMin(C.dayStart || "07:00"), close = toMin(C.dayEnd || "20:00");
+  hours = Number(hours) || 0;
+  if (s === null) return { ok: null, msg: "" };
+  if (s < open) return { ok: false, msg: "Bookings run " + clock(open) + "–" + clock(close) + ". Please choose a start time from " + clock(open) + "." };
+  if (s + hours * 60 > close) {
+    var latest = close - hours * 60;
+    return { ok: false, msg: latest >= open
+      ? "Bookings must finish by " + clock(close) + ". For " + hours + " hour" + (hours === 1 ? "" : "s") + ", the latest start is " + clock(latest) + "."
+      : hours + " hours won't fit between " + clock(open) + " and " + clock(close) + "." };
   }
+  return { ok: true, msg: "" };
+}
 
   /* ---------- Quote widgets (car page sidebar + booking form) ---------- */
   var qs = new URLSearchParams(location.search);
@@ -125,10 +141,12 @@
           '<div class="quote-row"><span>Balance due ' + C.balanceDays + ' days before</span><span>' + money(q.balance) + "</span></div>";
       }
       if (hidden) hidden.value = car.name + ": " + money(q.total) + " (deposit " + money(q.deposit) + ")";
-      if (status && dateIn) {
-        var s = dateState(dateIn.value, car);
-        status.textContent = s.msg;
-        status.className = "date-status" + (s.ok === true ? " ok" : s.ok === false ? " bad" : "");
+      if (status) {
+        var s = dateIn ? dateState(dateIn.value, car) : { ok: null, msg: "" };
+        var t = startIn ? timeState(startIn.value, q.hours) : { ok: null, msg: "" };
+        var problem = s.ok === false ? s : (t.ok === false ? t : null);
+        status.textContent = problem ? problem.msg : "";
+        status.className = "date-status" + (problem ? " bad" : "");
       }
     }
 
@@ -143,6 +161,7 @@
     if (pkgSel) pkgSel.addEventListener("change", render);
     if (hoursSel) hoursSel.addEventListener("change", render);
     if (dateIn) dateIn.addEventListener("change", render);
+    if (startIn) { startIn.addEventListener("change", render); startIn.addEventListener("input", render); }
     render();
 
     /* Car page / widget: hand the choices to the full booking form */
@@ -152,6 +171,8 @@
         e.preventDefault();
         var s = dateState(dateIn && dateIn.value, currentCar());
         if (s.ok === false) { if (dateIn) dateIn.focus(); return; }
+        var tw = timeState(startIn && startIn.value, hoursSel && hoursSel.value);
+        if (tw.ok === false) { render(); if (startIn) startIn.focus(); return; }
         var p = new URLSearchParams();
         p.set("car", currentCar().slug);
         p.set("package", pkgSel.value);
@@ -195,6 +216,8 @@
       if (Date.now() - lastSent() < 60000) { show("error", "You just sent a request, so we've got it. If you need to change something, call or text <a href=\"tel:" + C.phoneE164 + "\">" + C.phone + "</a>."); return; }
       var d = dateState(bookForm.event_date.value, carBySlug(bookForm.car && bookForm.car.value) || C.cars[0]);
       if (d.ok === false) { show("error", d.msg); bookForm.event_date.focus(); return; }
+      var tw = timeState(bookForm.start_time.value, bookForm.hours.value);
+      if (tw.ok === false) { show("error", tw.msg); bookForm.start_time.focus(); return; }
       if (!bookForm.checkValidity()) { bookForm.reportValidity(); return; }
 
       var data = new FormData(bookForm);

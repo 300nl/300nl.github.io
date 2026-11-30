@@ -50,6 +50,8 @@ CONFIG = {
   "FULL_DAY" => 2000,       # flat full-day rate (caps the hourly total)
   "FULL_DAY_HOURS" => 8,    # how many hours a "full day" covers
   "DEFAULT_HOURS" => 3,     # hours pre-selected in the price calculator
+  "DAY_START" => "07:00",   # earliest start time for any booking (24-hour clock)
+  "DAY_END" => "20:00",     # bookings must finish by this time
   "INSTAGRAM" => "",        # optional: full profile URL
   "FACEBOOK" => "",         # optional: full page URL
   "GOOGLE_BUSINESS" => "",  # optional: Google Business Profile URL
@@ -217,6 +219,12 @@ def min_hours_text(car = nil)
   x == x.floor ? x.to_i.to_s : x.round(1).to_s.sub(".5", "½")
 end
 
+# "07:00" -> "7am", "20:30" -> "8:30pm"
+def clock(t)
+  h, m = t.split(":").map(&:to_i)
+  "#{(h + 11) % 12 + 1}#{m.zero? ? "" : format(":%02d", m)}#{h < 12 ? "am" : "pm"}"
+end
+def hours_window() "#{clock(C["DAY_START"])}–#{clock(C["DAY_END"])}" end
 def car_url(car) "/cars/#{car["slug"]}/" end
 def car_img(car, file) "/images/cars/#{car["slug"]}/#{file}" end
 def all_same_rates?() CARS.map { |c| rates_for(c) }.uniq.size <= 1 end
@@ -445,7 +453,7 @@ def book_widget_html(default_pkg, car = nil)
       <label class="field"><span>Event date</span><input type="date" name="event_date" required></label>
       <p class="date-status" data-date-status aria-live="polite"></p>
       <div class="field-row">
-        <label class="field"><span>Start time</span><input type="time" name="start_time" value="14:00" step="900"></label>
+        <label class="field"><span>Start (#{hours_window})</span><input type="time" name="start_time" value="14:00" step="900" min="#{C["DAY_START"]}" max="#{C["DAY_END"]}"></label>
         <label class="field"><span>Hours</span><select name="hours"></select></label>
       </div>
       <div class="quote" data-quote-out aria-live="polite"></div>
@@ -692,7 +700,7 @@ def client_config
         "fullDay" => r["FULL_DAY"], "fullDayHours" => r["FULL_DAY_HOURS"], "booked" => c["booked"] || [] }
     },
     "depositPct" => C["DEPOSIT_PCT"], "balanceDays" => C["BALANCE_DAYS"], "minLeadDays" => C["MIN_LEAD_DAYS"],
-    "defaultHours" => C["DEFAULT_HOURS"], "endpoint" => C["FORM_ENDPOINT"],
+    "defaultHours" => C["DEFAULT_HOURS"], "dayStart" => C["DAY_START"], "dayEnd" => C["DAY_END"], "endpoint" => C["FORM_ENDPOINT"],
     "emailUser" => (C["FORM_ENDPOINT"].empty? ? C["EMAIL"].split("@")[0].reverse : ""), "emailDomain" => (C["FORM_ENDPOINT"].empty? ? C["EMAIL"].split("@")[1].reverse : ""), "phone" => C["PHONE"], "phoneE164" => C["PHONE_E164"], "radius" => C["RADIUS_MI"],
     "city" => C["CITY"], "base" => C["BASE_PATH"]
   )
@@ -826,6 +834,11 @@ def render_tokens(text)
     "{{FULL_DAY_HOURS}}" => C["FULL_DAY_HOURS"].to_s,
     "{{MIN_HOURS}}" => min_hours_text,
     "{{TODAY}}" => TODAY,
+    "{{HOURS_WINDOW}}" => hours_window,
+    "{{HOURS_WINDOW_START}}" => clock(C["DAY_START"]),
+    "{{HOURS_WINDOW_END}}" => clock(C["DAY_END"]),
+    "{{DAY_START}}" => C["DAY_START"],
+    "{{DAY_END}}" => C["DAY_END"],
   }
   rep.each { |k, v| text = text.gsub(k) { v } }
   text = text.gsub(/\{\{BOOK_WIDGET(?::(\w+))?\}\}/) { book_widget_html($1 || "wedding") }

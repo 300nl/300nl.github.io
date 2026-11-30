@@ -10,7 +10,7 @@
 - Base: {{CITY}}, Ohio (Cuyahoga County), southeast of Cleveland.
 - Delivery area: within {{RADIUS_MI}} miles of {{CITY}}, including Cleveland (~15 mi), Akron (~22 mi), Chagrin Falls, Beachwood, Shaker Heights, Hudson, Aurora, Twinsburg, Stow, Cuyahoga Falls, Kent, Mentor and Lakewood.
 - Uses: wedding portraits and venue display, pre-prom and homecoming group photos, engagement/senior/brand shoots, music videos, period film and TV, commercials, galas, corporate events, grand openings, themed parties, anniversaries and celebrations of life.
-- [[The car takes one event per day.||Each car takes one event per day.]]
+- [[The car takes one event per day.||Each car takes one event per day.]] Bookings run {{HOURS_WINDOW}} (start from {{HOURS_WINDOW_START}}, finish by {{HOURS_WINDOW_END}}).
 - Booking: [[send a request||pick a car and send a request]] at {{SITE_URL}}/book/ → confirmation within 24 hours → sign agreement and pay {{DEPOSIT_PCT}}% deposit → balance due {{BALANCE_DAYS}} days before.
 - Cancellation: full deposit refund 90+ days out; under 90 days the deposit becomes a credit for a new date within 12 months.
 - Weather: snow, ice, road salt or severe-weather warnings mean a free reschedule or full refund.
