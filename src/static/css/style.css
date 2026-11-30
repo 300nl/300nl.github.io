@@ -359,3 +359,21 @@ table.simple th { background: var(--cream); color: var(--green); font-weight: 60
 }
 .gallery a.ph-fallback img { object-fit: contain; padding: 16px; }
 @media (max-width: 360px) { .carousel-dots { gap: 2px; } .carousel-dot { width: 24px; height: 28px; } }
+
+/* ---------- Compact featured-car strip (service & city pages) ---------- */
+.car-strip { margin: 32px 0; }
+.car-strip h2 { margin-bottom: 12px; }
+.car-strip-item { display: flex; align-items: center; gap: 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; }
+.car-strip-img { flex: none; width: 132px; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background: var(--green); }
+.car-strip-img img { width: 100%; height: 100%; object-fit: cover; }
+.car-strip-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.car-strip-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--green); text-decoration: none; }
+.car-strip-name:hover { color: var(--brass); }
+.car-strip-text span { font-size: .88rem; color: var(--muted); }
+.car-strip-btn { flex: none; }
+.more-links { margin-top: 14px; font-size: .95rem; }
+@media (max-width: 560px) {
+  .car-strip-item { flex-wrap: wrap; }
+  .car-strip-img { width: 96px; }
+  .car-strip-btn { width: 100%; }
+}

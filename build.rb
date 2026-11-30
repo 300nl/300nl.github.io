@@ -324,6 +324,24 @@ def package_cards_html(only = nil, link = :book, car = nil)
 end
 
 # Fleet grid: one card per car.
+# Compact "featured car" strip for service and city pages: thumbnail, name, price, link.
+# Lighter than the full car grid, which lives on the home page and /cars/.
+def car_strip_html(package = nil)
+  q = package ? "&amp;package=#{package}" : ""
+  items = CARS.map do |car|
+    r = rates_for(car)
+    photo = car["photos"].find { |p| p["file"] == car["card_photo"] } || car["photos"].first
+    <<~HTML
+      <div class="car-strip-item">
+        <a class="car-strip-img" href="#{car_url(car)}"><img src="#{car_img(car, photo["file"])}" alt="#{h photo["alt"]}" width="1200" height="800" loading="lazy" data-fallback></a>
+        <div class="car-strip-text"><a class="car-strip-name" href="#{car_url(car)}">#{h car["name"]}</a><span>#{h car["era"]} · #{h car["tagline"]}</span></div>
+        <a class="btn btn-ghost car-strip-btn" href="#{car_url(car)}">View car</a>
+      </div>
+    HTML
+  end
+  %(<section class="car-strip" aria-label="[[The car||Our cars]]"><h2>[[The car||Choose your car]]</h2>#{items.join}</section>)
+end
+
 def car_grid_html(package = nil)
   q = package ? "&amp;package=#{package}" : ""
   cards = CARS.map do |car|
@@ -436,8 +454,6 @@ def book_widget_html(default_pkg, car = nil)
     </form>
     <ul class="trust">
       <li>Photo prop &amp; display only: the car stays parked</li>
-      <li>Delivery &amp; set-up within #{C["RADIUS_MI"]} miles of #{C["CITY"]} included</li>
-      <li>Our attendant stays with the car the whole time</li>
       <li>#{C["DEPOSIT_PCT"]}% deposit holds your date</li>
     </ul>
     <p class="small" style="text-align:center;margin:14px 0 0">Questions? Call or text <a href="tel:#{C["PHONE_E164"]}">#{C["PHONE"]}</a></p>
@@ -746,7 +762,7 @@ def page_html(meta, body, car = nil)
     #{crumbs_html(meta, car)}
     #{body}
     </main>
-    #{meta.fetch("cta", true) ? cta_html : ""}
+    #{meta.fetch("cta", true) && !body.include?('class="book-card"') ? cta_html : ""}
     #{footer_html}
     #{mobile_bar}
     <script>window.MTB = #{client_config};</script>
@@ -799,6 +815,7 @@ def render_tokens(text)
     "{{RATE_CARD}}" => rate_card_html,
     "{{PRICE_TABLE}}" => price_table_html,
     "{{CAR_GRID}}" => car_grid_html,
+    "{{CAR_STRIP}}" => car_strip_html,
     "{{CAR_OPTIONS}}" => car_options_html(CARS.first),
     "{{CAR_FIELD}}" => car_field_html(true),
     "{{CAR_COUNT}}" => CARS.size.to_s,
@@ -814,6 +831,7 @@ def render_tokens(text)
   rep.each { |k, v| text = text.gsub(k) { v } }
   text = text.gsub(/\{\{BOOK_WIDGET(?::(\w+))?\}\}/) { book_widget_html($1 || "wedding") }
   text = text.gsub(/\{\{CAR_GRID:(\w+)\}\}/) { car_grid_html($1) }
+  text = text.gsub(/\{\{CAR_STRIP:(\w+)\}\}/) { car_strip_html($1) }
   text = text.gsub(/\{\{CARDS:([\w,]+)\}\}/) { package_cards_html($1.split(",")) }
   text = text.gsub(/\{\{ICON:(\w+)\}\}/) { ICONS.fetch($1, "") }
   C.each { |k, v| text = text.gsub("{{#{k}}}") { v.to_s } }
